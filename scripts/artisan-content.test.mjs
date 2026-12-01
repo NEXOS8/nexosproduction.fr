@@ -56,5 +56,5 @@ test('Les intentions site artisan et prestation Maps sont reliées sans pages de
   assert.match(local, /id="prestations"/);
   assert.match(artisans, /href="\/referencement-local#prestations"/);
   assert.match(local, /href="\/artisans-batiment#site-internet-artisan"/);
-  assert.match(await read('index.html'), /<title>Consultant en acquisition client B2C \| NexosLocal<\/title>/);
+  assert.match(await read('index.html'), /<title>Trouver de nouveaux clients pour votre entreprise \| NexosLocal<\/title>/);
 });

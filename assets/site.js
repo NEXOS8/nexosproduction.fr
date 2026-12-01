@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261023-1';
+import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261129-1';
 
 (() => {
   const menus = [...document.querySelectorAll('.mobile-menu')];
@@ -48,10 +48,11 @@ import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, dir
     const need = form.elements.need;
     const context = parseContactContext(window.location.search);
     need.value = context.need;
-    const preview = document.querySelector('#message-preview');
-    const body = document.querySelector('#message-body');
-    const status = document.querySelector('#copy-status');
-    let draft = '';
+    const status = document.querySelector('#form-status');
+    const submit = form.querySelector('[type=submit]');
+    let sending = false;
+    let completed = false;
+    const requestId = crypto.randomUUID();
     const updateContactCopy = () => {
       const copy = contactCopy(need.value);
       const labels = {
@@ -75,42 +76,62 @@ import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, dir
       document.querySelector('#zone-field').hidden = !copy.artisan;
       document.querySelector('#mini-diagnostic-details').hidden = !copy.artisan;
       document.querySelector('#direct-email').href = directContactHref({ need: need.value, origin: context.origin });
-      preview.hidden = true;
+      status.textContent = '';
       form.elements.activity.setCustomValidity('');
     };
     updateContactCopy();
     need.addEventListener('change', updateContactCopy);
-    form.addEventListener('input', () => { preview.hidden = true; });
-    form.addEventListener('change', () => { preview.hidden = true; });
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      let prepared;
+      if (sending || completed || !form.reportValidity()) return;
+      const payload = {
+        activity: form.elements.activity.value.trim(),
+        email: form.elements.email.value.trim(),
+        name: form.elements.contact_name.value.trim(),
+        phone: form.elements.phone.value.trim(),
+        zone: form.elements.zone.value.trim(),
+        website: form.elements.website.value.trim(),
+        need: need.value,
+        details: form.elements.message.value.trim(),
+        origin: context.origin,
+        company_url: form.elements.company_url.value,
+        requestId,
+      };
+      try { buildContactDraft(payload); }
+      catch (error) { status.textContent = error.message; return; }
+      sending = true;
+      submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      status.textContent = 'Envoi de votre demande en cours…';
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 25000);
       try {
-        prepared = buildContactDraft({
-          activity: form.elements.activity.value,
-          zone: form.elements.zone.value,
-          website: form.elements.website.value,
-          need: need.value,
-          details: form.elements.message.value,
-          origin: context.origin,
+        const response = await fetch('/api/contact', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload), signal: controller.signal,
         });
-        form.elements.activity.setCustomValidity('');
+        const result = await response.json().catch(() => { throw new Error('L’envoi n’a pas pu être confirmé. Réessayez ou contactez-nous directement.'); });
+        if (!response.ok || result.ok !== true || typeof result.receipt !== 'string') {
+          throw new Error(result.message || 'L’envoi n’a pas pu être confirmé. Réessayez ou contactez-nous directement.');
+        }
+        completed = true;
+        status.textContent = 'Merci ! Votre demande a été transmise. Nous vous répondrons par e-mail, généralement sous deux jours ouvrés.';
+        document.querySelector('#prepare-message-label').textContent = 'Demande transmise';
+        // The server confirms SMTP acceptance, not inbox delivery or a signed customer.
+        // Never send contact details or message contents to Google.
+        try { window.gtag_report_conversion?.(undefined, result.receipt); } catch {}
+        form.querySelectorAll('input, select, textarea').forEach(field => { field.disabled = true; });
       } catch (error) {
-        form.elements.activity.setCustomValidity(error.message);
+        status.textContent = error.name === 'AbortError'
+          ? 'La confirmation tarde à arriver. Votre demande a peut-être été transmise. Vous pouvez nous joindre au 06 31 68 68 32.'
+          : error.message || 'Connexion interrompue. Réessayez ou contactez-nous directement.';
+      } finally {
+        clearTimeout(timeout);
+        sending = false;
+        submit.disabled = completed;
+        form.removeAttribute('aria-busy');
+        status.focus({preventScroll: true});
       }
-      if (!form.reportValidity() || !prepared) return;
-      draft = prepared.body;
-      body.textContent = draft;
-      document.querySelector('#email-draft').href = prepared.emailHref;
-      document.querySelector('#whatsapp-draft').href = prepared.whatsappHref;
-      status.textContent = '';
-      preview.hidden = false;
-      preview.focus({ preventScroll: true });
-      preview.scrollIntoView({ block: 'nearest', behavior: 'auto' });
-    });
-    form.elements.activity.addEventListener('input', () => form.elements.activity.setCustomValidity(''));
-    document.querySelector('#copy-message').addEventListener('click', async () => {
-      status.textContent = (await copyContactText(draft, navigator.clipboard)).message;
     });
     const copyEmail = document.querySelector('#copy-email');
     const emailStatus = document.querySelector('#copy-email-status');

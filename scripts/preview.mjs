@@ -7,12 +7,21 @@ const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/api/contact') {
+      res.writeHead(req.method === 'POST' ? 503 : 405, {'Content-Type':'application/json', 'Cache-Control':'no-store'});
+      return res.end(JSON.stringify({ok:false,message:'Prévisualisation locale : aucun message n’est envoyé. Utilisez les tests de l’API avec transport simulé.'}));
+    }
+    const clean = url.pathname.replace(/\/index(?:\.html)?$/, '/').replace(/\.html$/, '').replace(/(.+)\/$/, '$1');
+    if (clean !== url.pathname) { res.writeHead(308, {Location:clean + url.search}); return res.end(); }
+    if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+    if (!/^\/(?:assets\/[^/]+|secteurs\/[a-z-]+|ressources\/[a-z-]+|[a-z0-9.-]*)$/.test(url.pathname)) throw new Error('Not found');
+    if (/\.(?:md|json|eml|py|mjs)$/.test(url.pathname) && !url.pathname.startsWith('/assets/')) throw new Error('Not found');
     let relative = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
     if (!path.extname(relative)) relative += '.html';
     const file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep) || relative.startsWith('.') || relative.startsWith('scripts/')) throw new Error('Not found');
     if (!(await stat(file)).isFile()) throw new Error('Not found');
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-    res.end(await readFile(file));
+    res.end(req.method === 'HEAD' ? undefined : await readFile(file));
   } catch { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); }
 }).listen(4173, '127.0.0.1', () => console.log('NexosLocal preview: http://127.0.0.1:4173'));

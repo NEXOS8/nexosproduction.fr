@@ -43,7 +43,7 @@ test('Le métier est requis, les autres informations artisan restent facultative
   assert.doesNotMatch(prepared.body, /Ma zone|Mon site|Mon objectif/);
   assert.match(contactCopy('artisans').response, /deux jours ouvrés/);
   assert.match(contactCopy('artisans').headingEnd, /devis/);
-  assert.equal(contactCopy('appels').headingEnd, 'votre acquisition.');
+  assert.equal(contactCopy('appels').headingEnd, 'besoins en clients.');
   assert.equal(contactCopy('inconnu').artisan, false);
 });
 
@@ -113,13 +113,14 @@ test('Le contact sans JavaScript garde une adresse et un secours sans collecte c
   assert.match(source, /id="copy-email" type="button" hidden/);
   assert.match(source, /Si aucune messagerie ne s’ouvre, copiez l’adresse affichée/);
   assert.match(source, /<noscript><p>Pour démarrer la discussion, écrivez directement à/);
-  assert.match(source, /Rien n’a été envoyé/);
+  assert.match(source, /name="email" type="email"[^>]*required/);
   assert.doesNotMatch(source, /<form[^>]+action=/);
   const script = await readFile(new URL('assets/site.js', root), 'utf8');
-  assert.doesNotMatch(script, /dataLayer|contact_intent|phone_click|contact_draft_prepared|localStorage|sessionStorage|fetch\(|XMLHttpRequest|\.innerHTML/);
+  assert.doesNotMatch(script, /dataLayer|contact_intent|phone_click|contact_draft_prepared|localStorage|sessionStorage|XMLHttpRequest|\.innerHTML/);
 });
 
-test('Le branchement DOM affiche les saisies comme texte et met à jour le contexte quand le choix change', async () => {
+
+test('Le formulaire confirme et mesure uniquement une réponse serveur réussie, sans double envoi', async () => {
   const source = await readFile(new URL('assets/site.js', root), 'utf8');
   const nodes = new Map();
   let forbiddenHtmlWrites = 0;
@@ -129,17 +130,20 @@ test('Le branchement DOM affiche les saisies comme texte et met à jour le conte
       listeners: new Map(),
       addEventListener(type, listener) { this.listeners.set(type, listener); },
       setCustomValidity(message) { this.validityMessage = message; },
-      focus() {}, scrollIntoView() {},
+      focus() {}, scrollIntoView() {}, setAttribute() {}, removeAttribute() {},
       set innerHTML(value) { forbiddenHtmlWrites++; throw new Error('HTML interpolation forbidden: ' + value); },
     };
     nodes.set(id, node);
     return node;
   };
-  const fields = Object.fromEntries(['activity', 'zone', 'website', 'need', 'message'].map(id => [id, element(id)]));
+  const fields = Object.fromEntries(['activity', 'zone', 'website', 'need', 'message', 'email', 'contact_name', 'phone', 'company_url'].map(id => [id, element(id)]));
   const form = element('project-form');
   form.elements = fields;
+  const submitButton = element('submit');
+  form.querySelector = () => submitButton;
+  form.querySelectorAll = () => Object.values(fields);
   form.reportValidity = () => !fields.activity.validityMessage;
-  const named = ['message-preview', 'message-body', 'copy-status', 'zone-field', 'mini-diagnostic-details', 'direct-email', 'email-draft', 'whatsapp-draft', 'copy-message', 'copy-email', 'copy-email-status'];
+  const named = ['form-status', 'message-body', 'copy-status', 'zone-field', 'mini-diagnostic-details', 'direct-email', 'email-draft', 'whatsapp-draft', 'copy-message', 'copy-email', 'copy-email-status'];
   named.forEach(id => element(id));
   const document = {
     body: { classList: { toggle() {} } },
@@ -149,9 +153,18 @@ test('Le branchement DOM affiche les saisies comme texte et met à jour le conte
     addEventListener() {},
   };
   const clipboard = { writeText: async () => { throw new Error('NotAllowedError'); } };
+  let conversions = 0;
+  let requests = 0;
+  let succeed = false;
   const sandbox = {
+    crypto: {randomUUID: () => 'test-id'}, AbortController, setTimeout, clearTimeout,
+    fetch: async (url, options) => {
+      requests++; assert.equal(url, '/api/contact');
+      assert.equal(JSON.parse(options.body).email, 'test@example.com');
+      return {ok: succeed, json: async () => succeed ? {ok: true, receipt: 'receipt'} : {ok:false, message:'Envoi indisponible'}};
+    },
     document, navigator: { clipboard },
-    window: { location: { search: '?besoin=artisans&origine=guide-devis', hash: '' }, matchMedia: () => ({ addEventListener() {} }) },
+    window: { gtag_report_conversion: (url, receipt) => { assert.equal(url, undefined); assert.equal(receipt, 'receipt'); conversions++; }, location: { search: '?besoin=artisans&origine=guide-devis', hash: '' }, matchMedia: () => ({ addEventListener() {} }) },
     CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText,
   };
   vm.runInNewContext(source.replace(/^import[^\n]+\n/, ''), sandbox);
@@ -160,22 +173,19 @@ test('Le branchement DOM affiche les saisies comme texte et met à jour le conte
   assert.match(nodes.get('contact-lead').textContent, /retour manuel/);
   fields.activity.value = 'TEST <img src=x onerror=alert(1)> Électricité';
   fields.zone.value = 'TEST Lyon';
-  form.listeners.get('submit')({ preventDefault() {} });
-  assert.match(nodes.get('message-body').textContent, /<img src=x onerror=alert\(1\)>/);
+  fields.email.value = 'test@example.com';
+  await form.listeners.get('submit')({preventDefault() {}});
+  assert.equal(conversions, 0);
+  assert.equal(submitButton.disabled, false);
+  assert.match(nodes.get('form-status').textContent, /indisponible/);
   assert.equal(forbiddenHtmlWrites, 0);
-  assert.equal(nodes.get('message-preview').hidden, false);
-  assert.match(new URL(nodes.get('email-draft').href).searchParams.get('subject'), /Guide demandes de devis/);
-  await nodes.get('copy-message').listeners.get('click')();
-  assert.match(nodes.get('copy-status').textContent, /Sélectionnez le message/);
-  await nodes.get('copy-email').listeners.get('click')();
-  assert.match(nodes.get('copy-email-status').textContent, /Copie indisponible/);
-  fields.need.value = 'appels';
-  fields.need.listeners.get('change')();
-  assert.equal(nodes.get('zone-field').hidden, true);
-  assert.equal(nodes.get('mini-diagnostic-details').hidden, true);
-  assert.equal(nodes.get('contact-heading-end').textContent, 'votre acquisition.');
-  assert.equal(nodes.get('message-preview').hidden, true);
-  form.listeners.get('submit')({ preventDefault() {} });
-  assert.match(nodes.get('message-body').textContent, /Mon activité/);
-  assert.doesNotMatch(nodes.get('message-body').textContent, /TEST Lyon|mini-diagnostic/);
+  succeed = true;
+  const submitted = form.listeners.get('submit')({preventDefault() {}});
+  await form.listeners.get('submit')({preventDefault() {}});
+  await submitted;
+  assert.equal(conversions, 1);
+  assert.equal(requests, 2);
+  assert.match(nodes.get('form-status').textContent, /transmise/);
+  await form.listeners.get('submit')({preventDefault() {}});
+  assert.equal(requests, 2);
 });

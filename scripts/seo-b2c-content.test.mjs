@@ -4,11 +4,11 @@ import { readFile } from 'node:fs/promises';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 
-test('La page SEO B2C conserve son URL et des métadonnées cohérentes avec le service', async () => {
+test('La page SEO conserve son URL et des métadonnées cohérentes avec le service', async () => {
   const source = await read('referencement-naturel.html');
   const title = source.match(/<title>(.*?)<\/title>/)[1];
   const description = source.match(/<meta name="description" content="([^"]+)"/)[1];
-  assert.match(title, /^SEO B2C :/);
+  assert.match(title, /^Référencement naturel pour entreprises de services/);
   assert.ok(source.includes(`<meta property="og:title" content="${title}">`));
   assert.ok(source.includes(`<meta name="twitter:title" content="${title}">`));
   assert.ok(source.includes(`<meta property="og:description" content="${description}">`));
@@ -43,5 +43,5 @@ test('Le guide multicanal et la prestation SEO se relient par des liens HTML exp
   assert.match(seo, /href="\/generer-plus-de-prospects-b2c#mesure"/);
   assert.match(seo, /href="\/artisans-batiment#demonstration"/);
   assert.match(seo, /href="mailto:contact@nexoslocal.fr"/);
-  assert.match(await read('index.html'), /<title>Consultant en acquisition client B2C \| NexosLocal<\/title>/);
+  assert.match(await read('index.html'), /<title>Trouver de nouveaux clients pour votre entreprise \| NexosLocal<\/title>/);
 });

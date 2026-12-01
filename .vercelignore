@@ -3,3 +3,12 @@ GOOGLE-BUSINESS-PROFILE.md
 assets/fonts/
 scripts/
 docs/
+
+# Local correspondence and source references are not website assets.
+*.eml
+IMG_20260515_164721_169.jpg
+Screenshot_20260703-171333.png
+
+SEO-STRATEGY.md
+REFONTE-REPORT.md
+URL-MAPPING.md

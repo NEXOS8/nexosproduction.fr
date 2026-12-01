@@ -1,0 +1,408 @@
+[
+  {
+    "route": "/",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/accompagnement",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/a-propos",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/nettoyage",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/conciergeries",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/professionnels-liberaux",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/services-a-domicile",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/independants",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources/trouver-clients-nettoyage",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources/contrats-nettoyage-bureaux",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources/premiers-clients",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources/se-faire-connaitre-sans-local",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources/developper-conciergerie",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/artisans-batiment",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/audit-acquisition",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/cgv",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/confidentialite",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/contact",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/crm-automatisation",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/generer-plus-de-prospects-b2c",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/mentions-legales",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/obtenir-plus-demandes-devis-artisan",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/optimisation-conversion",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/referencement-local",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/referencement-naturel",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/site-internet-ou-google-maps-artisan",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/strategie-acquisition-client-b2c",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/accompagnement",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/a-propos",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/nettoyage",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/conciergeries",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/professionnels-liberaux",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/services-a-domicile",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/secteurs/independants",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources/trouver-clients-nettoyage",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/ressources/contrats-nettoyage-bureaux",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/ressources/premiers-clients",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/ressources/se-faire-connaitre-sans-local",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/ressources/developper-conciergerie",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/artisans-batiment",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/audit-acquisition",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/cgv",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/confidentialite",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/contact",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/crm-automatisation",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/generer-plus-de-prospects-b2c",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/mentions-legales",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/obtenir-plus-demandes-devis-artisan",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/optimisation-conversion",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/referencement-local",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/referencement-naturel",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/site-internet-ou-google-maps-artisan",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/strategie-acquisition-client-b2c",
+    "h1": 1,
+    "missingImages": [],
+    "scroll": 1425,
+    "width": 1440
+  }
+]

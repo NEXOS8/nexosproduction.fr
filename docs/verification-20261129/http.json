@@ -1,0 +1,386 @@
+{
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/a-propos",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/accompagnement",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/artisans-batiment",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/acquisition-calculator.mjs?v=1",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/apple-touch-icon-v2.png",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/demonstration-contact-nexoslocal-v1.jpg",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/dm-sans-v17-latin.woff2",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/dm-sans.css?v=20261029-1",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/favicon-48-v1.png",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/favicon.svg",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/google-consent.css?v=20261028-2",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/google-consent.js?v=20261105-1",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/portrait-nexoslocal-128-v2.webp",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/portrait-nexoslocal-320-v2.webp",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/portrait-nexoslocal-820-v2.webp",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/redesign.css?v=20261023-1",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/redesign.css?v=20261029-photo-2",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/refonte-202611.css?v=20261129-1",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/assets/site.js?v=20261129-1",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/audit-acquisition",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/cgv",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/confidentialite",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=a-propos",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=accompagnement",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=accueil",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=conciergeries",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=guide-conciergerie",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=guide-contrats-nettoyage",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=guide-nettoyage",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=guide-premiers-clients",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=guide-sans-local",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=independants",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=nettoyage",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=professions-liberales",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=referencement-local",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=appels&origine=services-domicile",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=artisans&origine=guide-devis",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=artisans&origine=offre-artisans",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=artisans&origine=referencement-local",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=audit",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=automatisation",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=conversion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=expertises&origine=referencement-local",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/contact?besoin=strategie",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/crm-automatisation",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/generer-plus-de-prospects-b2c",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/mentions-legales",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/obtenir-plus-demandes-devis-artisan",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/optimisation-conversion",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/referencement-local",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/referencement-naturel",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/ressources",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/ressources/contrats-nettoyage-bureaux",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/ressources/developper-conciergerie",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/ressources/premiers-clients",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/ressources/se-faire-connaitre-sans-local",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/ressources/trouver-clients-nettoyage",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/secteurs",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/secteurs/conciergeries",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/secteurs/independants",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/secteurs/nettoyage",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/secteurs/professionnels-liberaux",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/secteurs/services-a-domicile",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/site-internet-ou-google-maps-artisan",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/site.webmanifest",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/strategie-acquisition-client-b2c",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "redirects": [
+    {
+      "path": "/index.html",
+      "status": 308,
+      "location": "/"
+    },
+    {
+      "path": "/contact.html",
+      "status": 308,
+      "location": "/contact"
+    },
+    {
+      "path": "/contact/",
+      "status": 308,
+      "location": "/contact"
+    },
+    {
+      "path": "/secteurs/nettoyage.html",
+      "status": 308,
+      "location": "/secteurs/nettoyage"
+    },
+    {
+      "path": "/secteurs/nettoyage/",
+      "status": 308,
+      "location": "/secteurs/nettoyage"
+    },
+    {
+      "path": "/absente-verification",
+      "status": 404,
+      "location": null
+    }
+  ]
+}

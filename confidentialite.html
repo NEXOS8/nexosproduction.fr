@@ -18,20 +18,17 @@
 
   <link rel="stylesheet" href="/assets/redesign.css?v=20261023-1">
 
-  <script type="module" src="/assets/site.js?v=20261023-1"></script>
+  <script type="module" src="/assets/site.js?v=20261129-1"></script>
 
   <link rel="stylesheet" href="/assets/google-consent.css?v=20261028-2">
-  <script defer src="/assets/google-consent.js?v=20261030-1"></script>
+  <script defer src="/assets/google-consent.js?v=20261105-1"></script>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48-v1.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/refonte-202611.css?v=20261129-1">
 </head>
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu</a>
-
-<header class="site-header"><div class="nav-inner">
-  <a href="/" class="brand-lockup" aria-label="NexosLocal, accueil"><span class="brand-symbol" aria-hidden="true">n.</span><span class="brand">nexos<span>local</span></span></a>
-  <nav aria-label="Navigation principale"><ul class="nav-links"><li><a href="/strategie-acquisition-client-b2c">Accompagnement</a></li><li><a href="/artisans-batiment">Artisans</a></li><li><a href="/audit-acquisition">Diagnostic</a></li></ul></nav>
-  <a href="/contact" class="nav-cta">Nous contacter <span aria-hidden="true">↗</span></a>
-  <details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav class="mobile-links" aria-label="Navigation mobile"><a href="/strategie-acquisition-client-b2c">Accompagnement B2C</a><a href="/artisans-batiment">Artisans du bâtiment</a><a href="/audit-acquisition">Diagnostic</a><a href="/generer-plus-de-prospects-b2c">Conseils pour générer des prospects</a><a href="/#apropos">À propos</a><a href="/contact">Nous contacter ↗</a></nav></details>
-</div></header>
+<a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header"><div class="nav-inner"><a href="/" class="brand-lockup" aria-label="NexosLocal, accueil"><span class="brand-symbol" aria-hidden="true">n.</span><span class="brand">nexos<span>local</span></span></a><nav aria-label="Navigation principale"><ul class="nav-links"><li><a href="/accompagnement">Accompagnement</a></li><li><a href="/secteurs">Secteurs</a></li><li><a href="/ressources">Ressources</a></li><li><a href="/a-propos">À propos</a></li></ul></nav><a href="/contact" class="nav-cta">Parlons de votre activité</a><details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav class="mobile-links" aria-label="Navigation mobile"><a href="/accompagnement">Accompagnement</a><a href="/secteurs">Secteurs</a><a href="/ressources">Ressources</a><a href="/a-propos">À propos</a><a href="/contact">Parlons de votre activité</a></nav></details></div></header>
 
 <div class="container">
   <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Confidentialité</span></nav>
@@ -58,8 +55,8 @@
       <li><strong>Mesure publicitaire, si vous l’acceptez</strong>&nbsp;: Google Ads peut traiter des informations de navigation, les pages visitées, les identifiants de clic publicitaire et de cookies ainsi que des données techniques, dont l’adresse IP et le navigateur. Le choix conservé sur votre appareil contient uniquement votre accord ou votre refus et son échéance.</li>
       <li><strong>Données techniques de navigation</strong>&nbsp;: adresse IP, type de navigateur et journaux serveur, traités par notre hébergeur à des fins de sécurité et de bon fonctionnement.</li>
     </ul>
-    <p>Le préparateur de message fonctionne dans votre navigateur&nbsp;: il ne stocke pas vos saisies et ne les envoie pas automatiquement à NexosLocal. Il affiche un aperçu que vous pouvez relire, copier ou ouvrir dans votre messagerie. Le métier est demandé pour préparer le mini-diagnostic artisans&nbsp;; la zone, le site ou la fiche Google et l'objectif sont facultatifs. Une provenance, lorsqu'elle figure parmi les parcours prévus du site, peut être ajoutée au brouillon.</p>
-    <p>L'ouverture de votre messagerie ou de WhatsApp transmet le brouillon au service que vous choisissez, selon son propre fonctionnement. Vous devez encore envoyer le message pour que NexosLocal le reçoive. La préparation d'un brouillon ou le clic sur une adresse e-mail ne constitue pas une demande reçue. Les saisies ne sont pas transmises à des outils de mesure d'audience.</p>
+    <p>Le formulaire transmet votre activité, votre adresse e-mail et les informations facultatives renseignées à notre serveur hébergé chez Vercel, puis à notre boîte contact@nexoslocal.fr via la messagerie OVHcloud. Ces informations servent à traiter votre demande et à vous répondre. Votre activité et votre e-mail sont nécessaires pour envoyer le formulaire. Vous pouvez aussi nous joindre directement par téléphone ou e-mail. La provenance du parcours peut accompagner votre demande.</p>
+    <p>La confirmation à l’écran indique que le serveur de messagerie a accepté la demande. Elle ne garantit pas sa livraison en boîte de réception. Les saisies ne sont pas ajoutées aux événements de mesure publicitaire. Une protection temporaire contre les abus utilise une empreinte de l’adresse IP et de la demande, sans journaliser leur contenu.</p>
 
     <h2>3. Finalités et bases légales</h2>
     <ul>
@@ -73,11 +70,12 @@
     <h2>4. Destinataires et sous-traitants</h2>
     <p>Vos données ne sont jamais vendues. Elles peuvent être traitées par nos sous-traitants techniques&nbsp;:</p>
     <ul>
+      <li><strong>OVHcloud</strong>&nbsp;: acheminement et hébergement des demandes dans notre messagerie professionnelle.</li>
       <li><strong>Vercel Inc.</strong>&nbsp;: hébergement et traitement des données techniques nécessaires au fonctionnement du site. Les lieux de traitement et les garanties applicables dépendent des conditions de ce prestataire.</li>
       <li><strong>Google Ads</strong>&nbsp;: mesure de l’efficacité publicitaire uniquement après acceptation du suivi. Google peut traiter ces données hors de l’Union européenne, selon ses conditions et garanties de transfert. Consultez <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer">les informations de Google sur la protection des données</a>.</li>
       <li><strong>Polices d’écriture</strong>&nbsp;: les polices sont hébergées avec le site et ne nécessitent aucun chargement depuis Google Fonts.</li>
     </ul>
-    <p>Lorsque vous ouvrez ou envoyez un message, votre service de messagerie ou WhatsApp intervient également selon ses propres conditions. Vous pouvez toujours utiliser directement l'adresse <a href="mailto:contact@nexoslocal.fr">contact@nexoslocal.fr</a> ou le téléphone, sans passer par le préparateur.</p>
+    <p>Lorsque vous ouvrez ou envoyez un message, votre service de messagerie ou WhatsApp intervient également selon ses propres conditions. Vous pouvez toujours utiliser directement l'adresse <a href="mailto:contact@nexoslocal.fr">contact@nexoslocal.fr</a> ou le téléphone, sans passer par le formulaire.</p>
 
     <h2>5. Durée de conservation</h2>
     <ul>
@@ -93,7 +91,7 @@
     <p>Le bandeau propose «&nbsp;Accepter&nbsp;» et «&nbsp;Refuser&nbsp;» avec la même facilité. Votre choix est mémorisé pendant 180 jours lorsque le navigateur l’autorise. Vous pouvez le modifier à tout moment avec «&nbsp;Gérer les cookies&nbsp;» en bas de chaque page ou avec le bouton ci-dessous. Le retrait de votre accord arrête le suivi sur les pages rechargées et supprime les cookies de mesure accessibles sur le domaine du site&nbsp;; il ne supprime pas automatiquement les données déjà transmises à Google.</p>
     <p><button type="button" class="cookie-settings" data-consent-settings hidden>Modifier mon choix de cookies</button></p>
     <p>Cette intégration active uniquement la mesure publicitaire après accord. La personnalisation publicitaire et le stockage Google Analytics restent désactivés. Aucun conteneur Google Tag Manager n’est installé. Le préparateur de message ne conserve pas vos saisies dans des cookies ou le stockage local et ne les transmet pas aux outils de mesure.</p>
-    <p>Google Search Console sert à consulter la présence du site dans la recherche Google, sans script de mesure ajouté pour ce service. Une visite de la page contact, un clic vers une messagerie et un véritable message reçu restent des éléments distincts. Après votre accord au suivi, un clic sur nos liens de téléphone, d’e-mail ou de WhatsApp déclenche l’événement publicitaire « Contact ». Cet événement mesure une intention de contact, sans confirmer un appel abouti, un message envoyé, une demande reçue ou une vente. Une visite de page, la préparation d’un brouillon et les boutons de copie ne déclenchent pas cet événement. Le contenu du message et l’URL du lien de messagerie ne sont pas ajoutés aux données de cet événement. Cette description du fonctionnement du site ne constitue pas une validation générale de sa conformité juridique.</p>
+    <p>Google Search Console sert à consulter la présence du site dans la recherche Google, sans script de mesure ajouté pour ce service. Après votre accord au suivi, une demande acceptée par notre serveur de messagerie déclenche l’événement publicitaire « Contact », accompagné d’un identifiant aléatoire pour limiter les doublons. Les clics sur téléphone, e-mail ou WhatsApp, les visites de page et les échecs d’envoi ne déclenchent pas cet événement. Une conversion ne confirme ni la livraison en boîte de réception ni une vente. Le refus du suivi n’empêche pas l’envoi du formulaire.</p>
 
     <h2>7. Vos droits</h2>
     <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Pour les exercer, écrivez à <a href="mailto:contact@nexoslocal.fr">contact@nexoslocal.fr</a>. Vous pouvez également introduire une réclamation auprès de la <strong>CNIL</strong> (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer nofollow">cnil.fr</a>).</p>
@@ -105,7 +103,7 @@
   </div>
 </main>
 
-<footer class="footer"><div class="container"><div class="footer-top"><a href="/" class="brand-lockup" aria-label="NexosLocal, accueil"><span class="brand-symbol" aria-hidden="true">n.</span><span class="brand">nexos<span>local</span></span></a><p>Conseil en acquisition client B2C.</p><a class="back-top" href="#contenu">Retour en haut ↑</a></div><div class="footer-grid"><div class="footer-brand"><p>Générer plus de demandes entrantes, moins dépendre de la prospection et relier les actions aux revenus.</p><a href="mailto:contact@nexoslocal.fr" class="contact-link">contact@nexoslocal.fr ↗</a><a href="tel:+33631686832" class="contact-link">06 31 68 68 32</a></div><div class="footer-col"><h4>Acquisition B2C</h4><ul><li><a href="/strategie-acquisition-client-b2c">Stratégie d’acquisition</a></li><li><a href="/audit-acquisition">Diagnostic</a></li><li><a href="/generer-plus-de-prospects-b2c">Guide prospects B2C</a></li><li><a href="/optimisation-conversion">Conversion</a></li><li><a href="/crm-automatisation">Suivi des prospects</a></li></ul></div><div class="footer-col"><h4>NexosLocal</h4><ul><li><a href="/artisans-batiment">Pour les artisans du bâtiment</a></li><li><a href="/#apropos">À propos de NexosLocal</a></li><li><a href="/referencement-naturel">Référencement naturel</a></li><li><a href="/referencement-local">Référencement local</a></li><li><a href="/contact?besoin=appels">Nous contacter</a></li></ul></div></div><div class="footer-bar"><p>© 2026 NexosLocal · France</p><div><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a><a href="/cgv">CGV</a><button type="button" class="cookie-settings" data-consent-settings hidden>Gérer les cookies</button></div></div></div></footer>
+<footer class="footer"><div class="container"><div class="footer-top"><a href="/" class="brand-lockup" aria-label="NexosLocal, accueil"><span class="brand-symbol" aria-hidden="true">n.</span><span class="brand">nexos<span>local</span></span></a><p>Développer votre clientèle, durablement.</p><a class="back-top" href="#contenu">Retour en haut</a></div><div class="footer-grid"><div class="footer-brand"><p>Acquisition client pour les indépendants et les petites entreprises de services, auprès des professionnels comme des particuliers.</p><a class="contact-link" href="mailto:contact@nexoslocal.fr">contact@nexoslocal.fr</a><a class="contact-link" href="tel:+33631686832">06 31 68 68 32</a></div><div class="footer-col"><h2>Accompagnement</h2><ul><li><a href="/audit-acquisition">Diagnostic d’acquisition</a></li><li><a href="/strategie-acquisition-client-b2c">Stratégie d’acquisition client</a></li><li><a href="/referencement-naturel">Référencement naturel</a></li><li><a href="/referencement-local">Référencement local et Google Maps</a></li><li><a href="/optimisation-conversion">Optimisation du parcours de contact</a></li><li><a href="/crm-automatisation">Suivi des prospects et performances</a></li></ul></div><div class="footer-col"><h2>Votre activité</h2><ul><li><a href="/secteurs/nettoyage">Entreprises de nettoyage</a></li><li><a href="/secteurs/conciergeries">Conciergeries</a></li><li><a href="/secteurs/professionnels-liberaux">Psychologues et professionnels libéraux</a></li><li><a href="/secteurs/services-a-domicile">Services à domicile</a></li><li><a href="/secteurs/independants">Indépendants</a></li><li><a href="/artisans-batiment">Artisans du bâtiment</a></li></ul></div></div><div class="footer-bar"><p>© 2026 NexosLocal · France</p><div><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a><a href="/cgv">CGV</a><button type="button" class="cookie-settings" data-consent-settings hidden>Gérer les cookies</button></div></div></div></footer>
 
 </body>
 </html>

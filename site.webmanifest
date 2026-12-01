@@ -1,7 +1,7 @@
 {
-  "name": "NexosLocal | Conseil en acquisition client B2C",
+  "name": "NexosLocal | Acquisition client",
   "short_name": "NexosLocal",
-  "description": "Diagnostic, stratégie et accompagnement pour développer les demandes entrantes des entreprises B2C.",
+  "description": "Diagnostic, mise en place et accompagnement pour les indépendants et les petites entreprises de services.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",

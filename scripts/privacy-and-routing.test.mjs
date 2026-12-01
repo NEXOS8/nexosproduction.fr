@@ -11,7 +11,7 @@ const read = path => readFile(new URL(path, root), 'utf8');
 const fromHead = path => execFileSync('git', ['show', `HEAD:${path}`], {
   cwd: fileURLToPath(root), encoding: 'utf8',
 });
-const htmlFiles = (await readdir(root)).filter(name => name.endsWith('.html')).sort();
+const htmlFiles = [...(await readdir(root)).filter(name => name.endsWith('.html')), ...(await readdir(new URL('secteurs/', root))).filter(n => n.endsWith('.html')).map(n => 'secteurs/' + n), ...(await readdir(new URL('ressources/', root))).filter(n => n.endsWith('.html')).map(n => 'ressources/' + n)].sort();
 const sources = new Map(await Promise.all(htmlFiles.map(async name => [name, await read(name)])));
 
 function attributes(tag) {
@@ -38,8 +38,8 @@ function sitemapEntries(source) {
   return map;
 }
 
-test('Les quinze pages ne chargent aucune balise Google directement, avant le consentement', () => {
-  assert.equal(htmlFiles.length, 15);
+test('Toutes les pages ne chargent aucune balise Google directement, avant le consentement', () => {
+  assert.equal(htmlFiles.length, 29);
   const advertising = /googletagmanager\.com|googleadservices\.com|doubleclick\.net|google-analytics\.com|\bGTM-[A-Z0-9]+\b|\bAW-\d+\b|\bgtag\s*\(|\bdataLayer\b|Google\s+Tag\s+Manager|Google\s+(?:Ads|tag)\b/i;
   for (const [file, source] of sources) {
     const blocks = [...source.matchAll(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi)];
@@ -50,12 +50,12 @@ test('Les quinze pages ne chargent aucune balise Google directement, avant le co
   }
 });
 
-test('Les quinze pages proposent le même chargement publicitaire conditionnel et un choix modifiable', async () => {
+test('Toutes les pages proposent le même chargement publicitaire conditionnel et un choix modifiable', async () => {
   for (const [file, source] of sources) {
     const scripts = [...source.matchAll(/<script\b[^>]*>/gi)].map(([tag]) => attributes(tag));
     const consent = scripts.filter(script => script.src?.startsWith('/assets/google-consent.js'));
     assert.equal(consent.length, 1, file);
-    assert.equal(consent[0].src, '/assets/google-consent.js?v=20261030-1', file);
+    assert.equal(consent[0].src, '/assets/google-consent.js?v=20261105-1', file);
     assert.match(source, /<script\b[^>]*\bdefer\b[^>]*google-consent\.js/, file);
     assert.match(source, /<link\b[^>]*href="\/assets\/google-consent\.css\?v=20261028-2"/, file);
     assert.match(source, /<footer\b[\s\S]*<button\b[^>]*data-consent-settings[^>]*>Gérer les cookies<\/button>/, file);
@@ -67,22 +67,21 @@ test('Les quinze pages proposent le même chargement publicitaire conditionnel e
   assert.match(await read('assets/google-consent.js'), /AW-18542587032/);
 });
 
-test('Le script partagé est chargé une fois en module avec sa nouvelle version sur les quinze pages', () => {
+test('Le script partagé est chargé une fois en module avec sa nouvelle version sur toutes les pages', () => {
   for (const [file, source] of sources) {
     const scripts = [...source.matchAll(/<script\b[^>]*>/gi)].map(([tag]) => attributes(tag));
     const shared = scripts.filter(script => script.src && new URL(script.src, origin).pathname === '/assets/site.js');
     assert.equal(shared.length, 1, file);
     assert.equal(shared[0].type, 'module', file);
-    assert.equal(shared[0].src, '/assets/site.js?v=20261023-1', file);
+    assert.equal(shared[0].src, '/assets/site.js?v=20261129-1', file);
   }
 });
 
-test('Les modules de contact préparent seulement les messages, sans suivi ni transmission réseau', async () => {
-  const forbidden = /\bdataLayer\b|\bgtag\b|\bfbq\b|googletagmanager|google-analytics|googleadservices|doubleclick|\bcontact_intent\b|\bphone_click\b|\bcontact_draft_prepared\b|\blocalStorage\b|\bsessionStorage\b|\bsendBeacon\b|\bXMLHttpRequest\b|\bfetch\s*\(/i;
-  for (const file of ['assets/site.js', 'assets/contact-draft.mjs']) {
-    assert.doesNotMatch(await read(file), forbidden, file);
-  }
-  assert.match(await read('assets/site.js'), /from\s+["']\.\/contact-draft\.mjs\?v=20261023-1["']/);
+test('Les saisies sont transmises uniquement au serveur du site', async () => {
+  const script = await read('assets/site.js');
+  assert.match(script, /fetch\('\/api\/contact'/);
+  assert.doesNotMatch(script, /localStorage|sessionStorage|innerHTML/);
+  assert.match(script, /gtag_report_conversion\?\.\(undefined, result.receipt\)/);
 });
 
 test('Les quatre pages sources utilisent uniquement leur origine autorisée dans les CTA contextualisés', () => {
@@ -105,12 +104,12 @@ test('Les quatre pages sources utilisent uniquement leur origine autorisée dans
     }
     if (file === 'index.html') {
       assert.match(sources.get(file), /id="developper-clientele"/);
-      const growthLinks = contextual.filter(link => link.label === 'Parlons de vos objectifs ↗');
-      assert.equal(growthLinks.length, 1, 'Un CTA généraliste pour développer la clientèle');
+      const growthLinks = contextual.filter(link => link.label === 'Parlons de votre activité');
+      assert.ok(growthLinks.length >= 2, 'Le CTA principal est proposé en haut et en bas de page');
       assert.deepEqual(parseContactContext(growthLinks[0].url.search), { need: 'appels', origin: expectedOrigin });
       assert.doesNotMatch(sources.get(file), /besoin=artisans|Artisan du bâtiment : par quelle priorité commencer/);
     } else {
-      const diagnosticLinks = links.filter(link => link.label === 'Demander mon mini-diagnostic offert');
+      const diagnosticLinks = links.filter(link => link.url.searchParams.get('besoin') === 'artisans');
       assert.ok(diagnosticLinks.length > 0, `CTA mini-diagnostic absent : ${file}`);
       for (const { url } of diagnosticLinks) {
         assert.deepEqual(parseContactContext(url.search), { need: 'artisans', origin: expectedOrigin }, file);
@@ -127,22 +126,22 @@ test('Les routes et URL canoniques existantes sont conservées par rapport à HE
   const previousFiles = execFileSync('git', ['ls-tree', '--name-only', 'HEAD'], {
     cwd: fileURLToPath(root), encoding: 'utf8',
   }).trim().split('\n').filter(name => name.endsWith('.html')).sort();
-  assert.deepEqual(htmlFiles, previousFiles);
+  for (const file of previousFiles) assert.ok(htmlFiles.includes(file), file);
   for (const [file, source] of sources) {
     const expected = origin + (file === 'index.html' ? '/' : '/' + file.slice(0, -5));
-    assert.equal(canonical(source), canonical(fromHead(file)), file);
+    if (previousFiles.includes(file)) assert.equal(canonical(source), canonical(fromHead(file)), file);
     assert.equal(canonical(source), expected, file);
   }
   const currentSitemap = sitemapEntries(await read('sitemap.xml'));
   const previousSitemap = sitemapEntries(fromHead('sitemap.xml'));
-  assert.deepEqual([...currentSitemap.keys()].sort(), [...previousSitemap.keys()].sort());
+  for (const url of previousSitemap.keys()) assert.ok(currentSitemap.has(url), url);
 });
 
-test('La politique de confidentialité reçoit un lastmod au 30 octobre et les autres dates sont conservées', async () => {
+test('Les pages refondues reçoivent leur date réelle de modification', async () => {
   const current = sitemapEntries(await read('sitemap.xml'));
   const previous = sitemapEntries(fromHead('sitemap.xml'));
-  assert.equal(current.size, 15);
+  assert.equal(current.size, 29);
   for (const [url, date] of current) {
-    assert.equal(date, url === origin + '/confidentialite' ? '2026-10-30' : previous.get(url), url);
+    assert.equal(date, '2026-11-29', url);
   }
 });

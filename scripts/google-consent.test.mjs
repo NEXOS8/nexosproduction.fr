@@ -82,7 +82,7 @@ function browser({ stored = null, storageBlocked = false, cookiesBlocked = false
         preventDefault() { this.defaultPrevented = true; },
         ...options,
       };
-      events.get('document:click')(event);
+      events.get('document:click')?.(event);
       return event;
     },
   };
@@ -227,28 +227,12 @@ test('Aucun clic de contact n’est mesuré sans accord, après refus ou après 
   assert.equal(crossTab.commands().some(command => command[0] === 'event'), false);
 });
 
-test('Chaque canal envoie le libellé fourni, sans contenu du message, et conserve la navigation native', () => {
-  for (const href of contactLinks) {
-    const page = browser();
-    page.accept();
-    const report = page.window.gtag_report_conversion;
-    let reports = 0;
-    page.window.gtag_report_conversion = (...args) => {
-      reports++;
-      assert.equal(args.length, 0, 'Le lien de contact et son message restent hors du suivi');
-      return report(...args);
-    };
-    const click = page.contactClick(href, { ctrlKey: true });
-    assert.equal(click.defaultPrevented, false);
-    assert.equal(reports, 1, 'Un seul appel de la fonction Google par clic');
-    const conversions = page.commands().filter(command => command[0] === 'event');
-    assert.deepEqual(conversions, [['event', 'conversion', {
-      send_to: 'AW-18542587032/RIWUCLLQ-60dEJjZ5YlF',
-    }]]);
-  }
-  const allowed = browser({ stored: record('granted') });
-  allowed.contactClick(contactLinks[1]);
-  assert.equal(allowed.commands().filter(command => command[0] === 'event').length, 1);
+test('Les clics téléphone, mail et WhatsApp ne sont plus des conversions', () => {
+  const page = browser({ stored: record('granted') });
+  for (const href of contactLinks) assert.equal(page.contactClick(href).defaultPrevented, false);
+  assert.equal(page.commands().some(command => command[0] === 'event'), false);
+  page.window.gtag_report_conversion(undefined, 'receipt-123');
+  assert.equal(page.commands().at(-1)[2].transaction_id, 'receipt-123');
 });
 
 test('Les pages, boutons de préparation/copie, destinataires tiers et clics annulés ne sont pas des contacts', () => {
@@ -284,10 +268,10 @@ test('Une page restaurée depuis l’historique applique le refus intervenu pend
   assert.equal(page.commands().some(command => command[0] === 'event'), false);
 });
 
-test('Un consentement expirant pendant une page ouverte ne permet plus de compter un clic', () => {
+test('Un consentement expirant pendant une page ouverte ne permet plus de compter un envoi', () => {
   const page = browser({ stored: record('granted') });
   page.advanceTime(120_000);
-  page.contactClick(contactLinks[0]);
+  page.window.gtag_report_conversion();
   assert.equal(page.commands().some(command => command[0] === 'event'), false);
   assert.equal(page.reloads(), 1);
 });

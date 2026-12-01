@@ -81,9 +81,8 @@
     document.head.appendChild(script);
   }
 
-  // Google Ads click snippet, exposed by the script loaded in each page's <head>.
-  // Calls without a URL preserve the contact link's native navigation.
-  window.gtag_report_conversion = function gtag_report_conversion(url) {
+  // Called only after the server confirms a submitted contact request.
+  window.gtag_report_conversion = function gtag_report_conversion(url, receipt) {
     if (measurementConsent && consentExpiresAt <= Date.now()) {
       synchronizeChoice();
       return true;
@@ -95,6 +94,7 @@
     try {
       window.gtag('event', 'conversion', {
         send_to: CONTACT_CONVERSION,
+        ...(receipt ? { transaction_id: receipt } : {}),
         event_callback: callback,
       });
     } catch {
@@ -166,27 +166,6 @@
     clearAdvertisingCookies();
     panel.hidden = initialChoice === 'denied';
   }
-
-  // Count an explicit contact-link click, never a page view or draft preparation.
-  // Delegation also covers links whose message is populated after form preparation.
-  document.addEventListener('click', event => {
-    if (event.defaultPrevented || (event.button ?? 0) !== 0) return;
-    const link = event.target?.closest?.('a[href]');
-    if (!link) return;
-    let destination;
-    try { destination = new URL(link.href, window.location.href); }
-    catch { return; }
-    const isContact = (destination.protocol === 'mailto:'
-      && destination.pathname.toLowerCase() === 'contact@nexoslocal.fr')
-      || (destination.protocol === 'tel:'
-        && destination.pathname.replace(/[\s().-]/g, '') === '+33631686832')
-      || (destination.protocol === 'https:' && destination.hostname === 'wa.me'
-        && destination.pathname === '/33631686832');
-    if (!isContact) return;
-    // Never pass the link URL: it can contain the visitor's draft message.
-    window.gtag_report_conversion();
-    // Keep native navigation, including target=_blank and modifier keys.
-  });
 
   function synchronizeChoice() {
     const choice = readChoice();

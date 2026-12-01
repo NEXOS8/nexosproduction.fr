@@ -1,0 +1,1 @@
+{"name":"nexoslocal","private":true,"type":"module","scripts":{"test":"node --test scripts/*.test.mjs"},"dependencies":{"nodemailer":"^10.3.1"}}

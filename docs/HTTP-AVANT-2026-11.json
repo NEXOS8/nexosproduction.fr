@@ -1,0 +1,134 @@
+[
+  {
+    "url": "https://www.nexoslocal.fr/artisans-batiment",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/artisans-batiment",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/audit-acquisition",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/audit-acquisition",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/cgv",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/cgv",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/confidentialite",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/confidentialite",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/contact",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/contact",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/crm-automatisation",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/crm-automatisation",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/generer-plus-de-prospects-b2c",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/generer-plus-de-prospects-b2c",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/mentions-legales",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/mentions-legales",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/obtenir-plus-demandes-devis-artisan",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/obtenir-plus-demandes-devis-artisan",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/optimisation-conversion",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/optimisation-conversion",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/referencement-local",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/referencement-local",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/referencement-naturel",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/referencement-naturel",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/site-internet-ou-google-maps-artisan",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/site-internet-ou-google-maps-artisan",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/strategie-acquisition-client-b2c",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/strategie-acquisition-client-b2c",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/robots.txt",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/robots.txt",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/sitemap.xml",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/sitemap.xml",
+    "robots_header": null
+  },
+  {
+    "url": "https://nexoslocal.fr/",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/index.html",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/contact.html",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/contact",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/contact/",
+    "status": 200,
+    "final": "https://www.nexoslocal.fr/contact",
+    "robots_header": null
+  },
+  {
+    "url": "https://www.nexoslocal.fr/page-absente-verification",
+    "status": 404,
+    "final": "",
+    "robots_header": null
+  }
+]

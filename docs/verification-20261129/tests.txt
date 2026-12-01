@@ -1,0 +1,320 @@
+
+> test
+> node --test scripts/*.test.mjs
+
+TAP version 13
+# Subtest: Exemple : 500 € investis, 20 demandes et 5 clients
+ok 1 - Exemple : 500 € investis, 20 demandes et 5 clients
+  ---
+  duration_ms: 7.218172
+  type: 'test'
+  ...
+# Subtest: Aucun client : pas de division par zéro, coût et perte conservés
+ok 2 - Aucun client : pas de division par zéro, coût et perte conservés
+  ---
+  duration_ms: 0.463581
+  type: 'test'
+  ...
+# Subtest: Refus des données incohérentes ou non finies
+ok 3 - Refus des données incohérentes ou non finies
+  ---
+  duration_ms: 1.268903
+  type: 'test'
+  ...
+# Subtest: Le comparatif a une intention et une URL distinctes, reliées au sitemap
+ok 4 - Le comparatif a une intention et une URL distinctes, reliées au sitemap
+  ---
+  duration_ms: 16.388659
+  type: 'test'
+  ...
+# Subtest: Les trois pages sources conduisent au comparatif sans route orpheline
+ok 5 - Les trois pages sources conduisent au comparatif sans route orpheline
+  ---
+  duration_ms: 5.06898
+  type: 'test'
+  ...
+# Subtest: Le contact du comparatif prépare un e-mail, sans collecte de formulaire
+ok 6 - Le contact du comparatif prépare un e-mail, sans collecte de formulaire
+  ---
+  duration_ms: 4.049604
+  type: 'test'
+  ...
+# Subtest: Aucune preuve Maïka non validée ni appel à contacter personnellement le fondateur
+ok 7 - Aucune preuve Maïka non validée ni appel à contacter personnellement le fondateur
+  ---
+  duration_ms: 7.544896
+  type: 'test'
+  ...
+# Subtest: La démonstration est identifiée comme notre propre site, pas un résultat client
+ok 8 - La démonstration est identifiée comme notre propre site, pas un résultat client
+  ---
+  duration_ms: 5.26427
+  type: 'test'
+  ...
+# Subtest: Les intentions site artisan et prestation Maps sont reliées sans pages de ville artificielles
+ok 9 - Les intentions site artisan et prestation Maps sont reliées sans pages de ville artificielles
+  ---
+  duration_ms: 4.306566
+  type: 'test'
+  ...
+# Subtest: Acceptation SMTP, destinataire fixe et dédoublonnage
+ok 10 - Acceptation SMTP, destinataire fixe et dédoublonnage
+  ---
+  duration_ms: 12.251078
+  type: 'test'
+  ...
+# Subtest: Échec SMTP, rejet destinataire et configuration absente ne confirment jamais un envoi
+ok 11 - Échec SMTP, rejet destinataire et configuration absente ne confirment jamais un envoi
+  ---
+  duration_ms: 3.094575
+  type: 'test'
+  ...
+# Subtest: Validation et protection contre les requêtes abusives
+ok 12 - Validation et protection contre les requêtes abusives
+  ---
+  duration_ms: 3.508385
+  type: 'test'
+  ...
+# Subtest: Les paramètres absents ou inconnus conservent le contact B2C, sans origine déduite
+ok 13 - Les paramètres absents ou inconnus conservent le contact B2C, sans origine déduite
+  ---
+  duration_ms: 7.888486
+  type: 'test'
+  ...
+# Subtest: Les quatre origines autorisées ne se retrouvent que dans le brouillon, avec inconnue par défaut
+ok 14 - Les quatre origines autorisées ne se retrouvent que dans le brouillon, avec inconnue par défaut
+  ---
+  duration_ms: 2.094591
+  type: 'test'
+  ...
+# Subtest: Le métier est requis, les autres informations artisan restent facultatives
+ok 15 - Le métier est requis, les autres informations artisan restent facultatives
+  ---
+  duration_ms: 1.609536
+  type: 'test'
+  ...
+# Subtest: Accents, caractères malveillants et retours ligne restent du texte dans des URL encodées
+ok 16 - Accents, caractères malveillants et retours ligne restent du texte dans des URL encodées
+  ---
+  duration_ms: 1.778408
+  type: 'test'
+  ...
+# Subtest: Les limites HTML et les bornes du générateur concordent, sans URIError Unicode
+ok 17 - Les limites HTML et les bornes du générateur concordent, sans URIError Unicode
+  ---
+  duration_ms: 19.892338
+  type: 'test'
+  ...
+# Subtest: Le lien e-mail direct respecte le contexte et garde une origine inconnue explicite
+ok 18 - Le lien e-mail direct respecte le contexte et garde une origine inconnue explicite
+  ---
+  duration_ms: 0.974223
+  type: 'test'
+  ...
+# Subtest: Copie message et adresse : succès, refus et presse-papiers absent restent explicites
+ok 19 - Copie message et adresse : succès, refus et presse-papiers absent restent explicites
+  ---
+  duration_ms: 2.848873
+  type: 'test'
+  ...
+# Subtest: Le contact sans JavaScript garde une adresse et un secours sans collecte cachée
+ok 20 - Le contact sans JavaScript garde une adresse et un secours sans collecte cachée
+  ---
+  duration_ms: 6.72497
+  type: 'test'
+  ...
+# Subtest: Le formulaire confirme et mesure uniquement une réponse serveur réussie, sans double envoi
+ok 21 - Le formulaire confirme et mesure uniquement une réponse serveur réussie, sans double envoi
+  ---
+  duration_ms: 11.132272
+  type: 'test'
+  ...
+# Subtest: Une première visite ne contacte pas Google et attend un choix explicite
+ok 22 - Une première visite ne contacte pas Google et attend un choix explicite
+  ---
+  duration_ms: 11.158828
+  type: 'test'
+  ...
+# Subtest: Le refus est mémorisé et retire les anciens cookies publicitaires sans toucher aux autres
+ok 23 - Le refus est mémorisé et retire les anciens cookies publicitaires sans toucher aux autres
+  ---
+  duration_ms: 4.164059
+  type: 'test'
+  ...
+# Subtest: L’acceptation charge une seule fois le bon compte, avec mesure autorisée et personnalisation désactivée
+ok 24 - L’acceptation charge une seule fois le bon compte, avec mesure autorisée et personnalisation désactivée
+  ---
+  duration_ms: 4.235498
+  type: 'test'
+  ...
+# Subtest: Un accord valide est appliqué à la page suivante, mais un choix expiré ou invalide ne charge rien
+ok 25 - Un accord valide est appliqué à la page suivante, mais un choix expiré ou invalide ne charge rien
+  ---
+  duration_ms: 13.151485
+  type: 'test'
+  ...
+# Subtest: Retirer un accord bloque les pages suivantes et recharge pour arrêter la bibliothèque déjà chargée
+ok 26 - Retirer un accord bloque les pages suivantes et recharge pour arrêter la bibliothèque déjà chargée
+  ---
+  duration_ms: 3.891225
+  type: 'test'
+  ...
+# Subtest: Le stockage bloqué ne casse pas le site et ne vaut jamais consentement implicite
+ok 27 - Le stockage bloqué ne casse pas le site et ne vaut jamais consentement implicite
+  ---
+  duration_ms: 2.051501
+  type: 'test'
+  ...
+# Subtest: Un retrait depuis un autre onglet arrête également le suivi de la page ouverte
+ok 28 - Un retrait depuis un autre onglet arrête également le suivi de la page ouverte
+  ---
+  duration_ms: 2.059464
+  type: 'test'
+  ...
+# Subtest: La fonction Google reste inactive sans accord, après refus et après expiration
+ok 29 - La fonction Google reste inactive sans accord, après refus et après expiration
+  ---
+  duration_ms: 5.157359
+  type: 'test'
+  ...
+# Subtest: La fonction Google transmet le bon identifiant et son callback ne navigue que si une URL est fournie
+ok 30 - La fonction Google transmet le bon identifiant et son callback ne navigue que si une URL est fournie
+  ---
+  duration_ms: 4.837025
+  type: 'test'
+  ...
+# Subtest: Aucun clic de contact n’est mesuré sans accord, après refus ou après retrait
+ok 31 - Aucun clic de contact n’est mesuré sans accord, après refus ou après retrait
+  ---
+  duration_ms: 7.312666
+  type: 'test'
+  ...
+# Subtest: Les clics téléphone, mail et WhatsApp ne sont plus des conversions
+ok 32 - Les clics téléphone, mail et WhatsApp ne sont plus des conversions
+  ---
+  duration_ms: 1.491587
+  type: 'test'
+  ...
+# Subtest: Les pages, boutons de préparation/copie, destinataires tiers et clics annulés ne sont pas des contacts
+ok 33 - Les pages, boutons de préparation/copie, destinataires tiers et clics annulés ne sont pas des contacts
+  ---
+  duration_ms: 1.295708
+  type: 'test'
+  ...
+# Subtest: Une bibliothèque de mesure défaillante ne bloque pas le lien de contact
+ok 34 - Une bibliothèque de mesure défaillante ne bloque pas le lien de contact
+  ---
+  duration_ms: 1.01795
+  type: 'test'
+  ...
+# Subtest: Un navigateur bloquant aussi les cookies laisse la bannière et le refus utilisables
+ok 35 - Un navigateur bloquant aussi les cookies laisse la bannière et le refus utilisables
+  ---
+  duration_ms: 1.036463
+  type: 'test'
+  ...
+# Subtest: Une page restaurée depuis l’historique applique le refus intervenu pendant son gel
+ok 36 - Une page restaurée depuis l’historique applique le refus intervenu pendant son gel
+  ---
+  duration_ms: 1.299694
+  type: 'test'
+  ...
+# Subtest: Un consentement expirant pendant une page ouverte ne permet plus de compter un envoi
+ok 37 - Un consentement expirant pendant une page ouverte ne permet plus de compter un envoi
+  ---
+  duration_ms: 1.223316
+  type: 'test'
+  ...
+# Subtest: Toutes les pages ne chargent aucune balise Google directement, avant le consentement
+ok 38 - Toutes les pages ne chargent aucune balise Google directement, avant le consentement
+  ---
+  duration_ms: 9.447965
+  type: 'test'
+  ...
+# Subtest: Toutes les pages proposent le même chargement publicitaire conditionnel et un choix modifiable
+ok 39 - Toutes les pages proposent le même chargement publicitaire conditionnel et un choix modifiable
+  ---
+  duration_ms: 15.863882
+  type: 'test'
+  ...
+# Subtest: Le script partagé est chargé une fois en module avec sa nouvelle version sur toutes les pages
+ok 40 - Le script partagé est chargé une fois en module avec sa nouvelle version sur toutes les pages
+  ---
+  duration_ms: 2.638651
+  type: 'test'
+  ...
+# Subtest: Les saisies sont transmises uniquement au serveur du site
+ok 41 - Les saisies sont transmises uniquement au serveur du site
+  ---
+  duration_ms: 5.061643
+  type: 'test'
+  ...
+# Subtest: Les quatre pages sources utilisent uniquement leur origine autorisée dans les CTA contextualisés
+ok 42 - Les quatre pages sources utilisent uniquement leur origine autorisée dans les CTA contextualisés
+  ---
+  duration_ms: 12.315003
+  type: 'test'
+  ...
+# Subtest: Les routes et URL canoniques existantes sont conservées par rapport à HEAD
+ok 43 - Les routes et URL canoniques existantes sont conservées par rapport à HEAD
+  ---
+  duration_ms: 89.64565
+  type: 'test'
+  ...
+# Subtest: Les pages refondues reçoivent leur date réelle de modification
+ok 44 - Les pages refondues reçoivent leur date réelle de modification
+  ---
+  duration_ms: 5.254719
+  type: 'test'
+  ...
+# Subtest: Audit récursif : liens, ancres, métadonnées, images et sitemap des 29 pages
+ok 45 - Audit récursif : liens, ancres, métadonnées, images et sitemap des 29 pages
+  ---
+  duration_ms: 268.67528
+  type: 'test'
+  ...
+# Subtest: Les 15 URL historiques du manifeste initial restent canoniques sans migration
+ok 46 - Les 15 URL historiques du manifeste initial restent canoniques sans migration
+  ---
+  duration_ms: 28.548932
+  type: 'test'
+  ...
+# Subtest: Les origines sectorielles passent de la page au message serveur sans URL libre
+ok 47 - Les origines sectorielles passent de la page au message serveur sans URL libre
+  ---
+  duration_ms: 5.945753
+  type: 'test'
+  ...
+# Subtest: Les redirections de domaine conservent le chemin et ne visent jamais un autre alias
+ok 48 - Les redirections de domaine conservent le chemin et ne visent jamais un autre alias
+  ---
+  duration_ms: 1.6962
+  type: 'test'
+  ...
+# Subtest: La page SEO conserve son URL et des métadonnées cohérentes avec le service
+ok 49 - La page SEO conserve son URL et des métadonnées cohérentes avec le service
+  ---
+  duration_ms: 13.360175
+  type: 'test'
+  ...
+# Subtest: La page SEO apporte des critères concrets sans transformer les exemples en résultats
+ok 50 - La page SEO apporte des critères concrets sans transformer les exemples en résultats
+  ---
+  duration_ms: 3.21111
+  type: 'test'
+  ...
+# Subtest: Le guide multicanal et la prestation SEO se relient par des liens HTML explicites
+ok 51 - Le guide multicanal et la prestation SEO se relient par des liens HTML explicites
+  ---
+  duration_ms: 3.516094
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 614.042591

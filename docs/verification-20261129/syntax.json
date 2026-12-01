@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "files": [
+    "assets/mobile.js",
+    "assets/site.js",
+    "assets/acquisition-calculator.mjs",
+    "assets/contact-draft.mjs",
+    "assets/google-consent.js",
+    "api/contact.js",
+    "lib/contact.mjs",
+    "scripts/brand-assets.mjs",
+    "scripts/preview.mjs",
+    "scripts/acquisition-calculator.test.mjs",
+    "scripts/artisan-content.test.mjs",
+    "scripts/seo-b2c-content.test.mjs",
+    "scripts/contact-draft.test.mjs",
+    "scripts/privacy-and-routing.test.mjs",
+    "scripts/google-consent.test.mjs",
+    "scripts/contact-api.test.mjs",
+    "scripts/refonte.test.mjs"
+  ]
+}

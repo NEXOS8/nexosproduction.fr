@@ -101,7 +101,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
-    sources = {p: p.read_text() for p in sorted(ROOT.glob("*.html"))}
+    sources = {p: p.read_text() for p in sorted(list(ROOT.glob("*.html")) + list(ROOT.glob("secteurs/*.html")) + list(ROOT.glob("ressources/*.html")))}
     pages = {p: Page(source) for p, source in sources.items()}
     errors = []
     inbound = defaultdict(set)
@@ -110,8 +110,8 @@ def main():
     titles = Counter(p.title for p in pages.values())
     descriptions = Counter(p.meta["description"][0] for p in pages.values() if p.meta["description"])
     for path, page in pages.items():
-        label = path.name
-        expected = ORIGIN + ("/" if label == "index.html" else "/" + path.stem)
+        label = path.relative_to(ROOT).as_posix()
+        expected = ORIGIN + ("/" if label == "index.html" else "/" + path.relative_to(ROOT).with_suffix("").as_posix())
         urls[expected] = path
         if page.lang != "fr":
             errors.append(f"{label}: langue HTML incorrecte")
