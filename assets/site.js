@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261216-1';
+import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261216-2';
 
 (() => {
   const menus = [...document.querySelectorAll('.mobile-menu')];
@@ -18,7 +18,7 @@ import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, dir
   document.addEventListener('click', event => {
     if (!menus.some(menu => menu.contains(event.target))) closeMenus();
   });
-  window.matchMedia('(min-width: 900px)').addEventListener('change', closeMenus);
+  window.matchMedia('(min-width: 1000px)').addEventListener('change', closeMenus);
 
   const choices = [...document.querySelectorAll('[data-problem]')];
   const panels = [...document.querySelectorAll('.problem-panel')];

@@ -104,21 +104,21 @@ export function contactCopy(value) {
   }
   return {
     artisan: false,
-    breadcrumb: 'Parlons de vos besoins en clients',
+    breadcrumb: 'Rendez-vous',
     eyebrow: 'Premier échange · Sans engagement',
-    headingStart: 'Parlons de vos',
-    headingEnd: 'besoins en clients.',
-    lead: 'Vous développez une activité de services ? Parlons de votre situation, de vos objectifs et des pistes d’accompagnement adaptées. Le premier échange est sans engagement.',
-    response: 'Une réponse directe, généralement sous deux jours ouvrés.',
-    formHeading: 'Commençons par votre activité.',
-    formIntro: 'Indiquez votre activité et votre e-mail pour recevoir notre réponse. Votre demande nous sera transmise directement.',
+    headingStart: 'Demandez',
+    headingEnd: 'un rendez-vous.',
+    lead: 'Décrivez votre activité. Nous vous répondons par e-mail pour convenir d’un premier échange, sans engagement.',
+    response: 'Une réponse par e-mail, généralement sous deux jours ouvrés.',
+    formHeading: 'Votre demande de rendez-vous',
+    formIntro: 'Votre activité et votre e-mail suffisent pour commencer.',
     activityLabel: 'Votre entreprise et votre activité',
     activityPlaceholder: 'Ex. entreprise de nettoyage de bureaux',
     websiteLabel: 'Votre site web',
     websitePlaceholder: 'votre-entreprise.fr',
     detailsLabel: 'Quelques précisions',
     detailsPlaceholder: 'Le besoin principal de votre entreprise et les actions déjà essayées…',
-    submitLabel: 'Envoyer ma demande',
+    submitLabel: 'Demander un rendez-vous',
   };
 }
 
