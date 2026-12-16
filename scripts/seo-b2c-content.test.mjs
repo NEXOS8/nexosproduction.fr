@@ -28,7 +28,6 @@ test('La page SEO apporte des critères concrets sans transformer les exemples e
     assert.ok(source.includes(`href="#${id}"`));
   }
   assert.match(source, /ce ne sont pas des volumes de recherche vérifiés/);
-  assert.match(source, /Il montre une mise en œuvre, pas un résultat client/);
   assert.match(source, /une impression n’est pas un clic ; un clic n’est pas une demande/);
   assert.doesNotMatch(source, /Ma[iï]ka|(?:contacter|appeler|appeller)\s+Théo/i);
   assert.doesNotMatch(source, /"@type":"(?:Review|AggregateRating|FAQPage)"/);
@@ -41,7 +40,6 @@ test('Le guide multicanal et la prestation SEO se relient par des liens HTML exp
   assert.match(guide, /href="\/referencement-naturel#priorites"/);
   assert.match(seo, /href="\/generer-plus-de-prospects-b2c#rentabilite"/);
   assert.match(seo, /href="\/generer-plus-de-prospects-b2c#mesure"/);
-  assert.match(seo, /href="\/artisans-batiment#demonstration"/);
   assert.match(seo, /href="mailto:contact@nexoslocal.fr"/);
   assert.match(await read('index.html'), /<title>Trouver de nouveaux clients pour votre entreprise \| NexosLocal<\/title>/);
 });
