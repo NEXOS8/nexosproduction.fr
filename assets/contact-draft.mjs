@@ -86,7 +86,7 @@ export function contactCopy(value) {
     return {
       artisan: true,
       breadcrumb: 'Mini-diagnostic pour artisans',
-      eyebrow: 'Mini-diagnostic offert · Sans engagement',
+      eyebrow: 'Mini-diagnostic offert',
       headingStart: 'Trois priorités pour',
       headingEnd: 'vos demandes de devis.',
       lead: 'Présentez votre métier, votre zone et votre site ou fiche Google si vous en avez. Vous recevrez un retour manuel avec trois priorités adaptées à votre présence actuelle.',
@@ -105,10 +105,10 @@ export function contactCopy(value) {
   return {
     artisan: false,
     breadcrumb: 'Rendez-vous',
-    eyebrow: 'Premier échange · Sans engagement',
+    eyebrow: 'Premier échange',
     headingStart: 'Demandez',
     headingEnd: 'un rendez-vous.',
-    lead: 'Décrivez votre activité. Nous vous répondons par e-mail pour convenir d’un premier échange, sans engagement.',
+    lead: 'Décrivez votre activité. Nous vous répondons par e-mail pour convenir d’un premier échange.',
     response: 'Une réponse par e-mail, généralement sous deux jours ouvrés.',
     formHeading: 'Votre demande de rendez-vous',
     formIntro: 'Votre activité et votre e-mail suffisent pour commencer.',
