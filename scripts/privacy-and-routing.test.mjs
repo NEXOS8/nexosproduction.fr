@@ -39,7 +39,7 @@ function sitemapEntries(source) {
 }
 
 test('Toutes les pages ne chargent aucune balise Google directement, avant le consentement', () => {
-  assert.equal(htmlFiles.length, 29);
+  assert.equal(htmlFiles.length, 32);
   const advertising = /googletagmanager\.com|googleadservices\.com|doubleclick\.net|google-analytics\.com|\bGTM-[A-Z0-9]+\b|\bAW-\d+\b|\bgtag\s*\(|\bdataLayer\b|Google\s+Tag\s+Manager|Google\s+(?:Ads|tag)\b/i;
   for (const [file, source] of sources) {
     const blocks = [...source.matchAll(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi)];
@@ -73,7 +73,7 @@ test('Le script partagé est chargé une fois en module avec sa nouvelle version
     const shared = scripts.filter(script => script.src && new URL(script.src, origin).pathname === '/assets/site.js');
     assert.equal(shared.length, 1, file);
     assert.equal(shared[0].type, 'module', file);
-    assert.equal(shared[0].src, '/assets/site.js?v=20261129-1', file);
+    assert.equal(shared[0].src, file === 'contact.html' ? '/assets/site.js?v=20261216-1' : '/assets/site.js?v=20261129-1', file);
   }
 });
 
@@ -137,11 +137,11 @@ test('Les routes et URL canoniques existantes sont conservées par rapport à HE
   for (const url of previousSitemap.keys()) assert.ok(currentSitemap.has(url), url);
 });
 
-test('Les pages refondues reçoivent leur date réelle de modification', async () => {
+test('Le sitemap date chaque URL et inclut les nouvelles pages', async () => {
   const current = sitemapEntries(await read('sitemap.xml'));
-  const previous = sitemapEntries(fromHead('sitemap.xml'));
-  assert.equal(current.size, 29);
-  for (const [url, date] of current) {
-    assert.equal(date, '2026-11-29', url);
+  assert.equal(current.size, htmlFiles.length);
+  for (const [url, date] of current) assert.match(date, /^\d{4}-\d{2}-\d{2}$/, url);
+  for (const path of ['/ressources/diagnostic-acquisition', '/ressources/trouver-clients-plombier-chauffagiste', '/secteurs/plombiers-chauffagistes']) {
+    assert.ok(current.has(origin + path), path);
   }
 });

@@ -7,9 +7,9 @@ import {parseContactContext, buildContactDraft} from '../assets/contact-draft.mj
 const root = new URL('../', import.meta.url);
 const read = p => readFile(new URL(p, root), 'utf8');
 
-test('Audit récursif : liens, ancres, métadonnées, images et sitemap des 29 pages', () => {
+test('Audit récursif : liens, ancres, métadonnées, images et sitemap du site', () => {
  const report=JSON.parse(execFileSync('python3',['scripts/audit-seo.py'],{cwd:fileURLToPath(root),encoding:'utf8'}));
- assert.equal(report.pages,29); assert.equal(report.status,'PASS'); assert.deepEqual(report.errors,[]);
+ assert.equal(report.pages,32); assert.equal(report.status,'PASS'); assert.deepEqual(report.errors,[]);
 });
 
 test('Les 15 URL historiques du manifeste initial restent canoniques sans migration', async () => {

@@ -1,0 +1,38 @@
+/* Mise en page du questionnaire, avec la palette du site. */
+.diagnostic label {
+  display: block;
+  font-weight: 650;
+  margin-top: 1.15rem;
+}
+
+.diagnostic select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+.diagnostic form, .diagnostic section, .diagnostic p {
+  margin-bottom: 1.4rem;
+}
+
+.diagnostic section {
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+}
+
+.diagnostic h2 {
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  margin-bottom: 1rem;
+}
+
+.diagnostic ol { padding-left: 1.5rem; }
+.diagnostic li, .diagnostic .btn { margin-block: 1rem; }
+.diagnostic a:not(.btn) { color: var(--accent-text); text-decoration: underline; }
+.diagnostic [hidden] { display: none; }
