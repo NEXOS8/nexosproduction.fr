@@ -13,10 +13,18 @@ test('Acceptation SMTP, destinataire fixe et dédoublonnage',async()=>{
   let sent=[];
   const handler=createContactHandler({configured:()=>true,send:async mail=>{sent.push(mail);return {accepted:['contact@nexoslocal.fr']};}});
   const req=request(); req.body.to='attacker@example.com';
+  req.body.origin='autodiagnostic';
+  req.body.discoverySource='google-resultats';
   const first=await call(handler,req); const repeat=await call(handler,req);
   assert.equal(first.code,200);assert.deepEqual(first.body,repeat.body);assert.equal(sent.length,1);
   assert.equal(sent[0].to,'contact@nexoslocal.fr');assert.equal(sent[0].replyTo,'prospect@example.com');
   assert.match(sent[0].text,/Mon projet/);
+  assert.match(sent[0].text,/Origine du parcours : Auto-diagnostic acquisition/);
+  assert.match(sent[0].text,/Source déclarée : Résultats Google \(hors annonces\)/);
+  assert.doesNotMatch(JSON.stringify(first.body),/google|autodiagnostic/i);
+  const oldClient = await call(handler,request());
+  assert.equal(oldClient.code,200);
+  assert.doesNotMatch(sent[1].text,/Source déclarée/);
 });
 test('Échec SMTP, rejet destinataire et configuration absente ne confirment jamais un envoi',async()=>{
   for(const options of [

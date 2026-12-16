@@ -3,8 +3,11 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
+const port = Number(process.env.NEXOS_PREVIEW_PORT || 4173);
+const host = process.env.NEXOS_PREVIEW_HOST || '127.0.0.1';
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json' };
 http.createServer(async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex');
   try {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/api/contact') {
@@ -24,4 +27,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(req.method === 'HEAD' ? undefined : await readFile(file));
   } catch { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); }
-}).listen(4173, '127.0.0.1', () => console.log('NexosLocal preview: http://127.0.0.1:4173'));
+}).listen(port, host, () => console.log(`NexosLocal preview: http://${host}:${port}`));

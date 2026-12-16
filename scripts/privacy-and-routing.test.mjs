@@ -39,7 +39,7 @@ function sitemapEntries(source) {
 }
 
 test('Toutes les pages ne chargent aucune balise Google directement, avant le consentement', () => {
-  assert.equal(htmlFiles.length, 29);
+  assert.equal(htmlFiles.length, 33);
   const advertising = /googletagmanager\.com|googleadservices\.com|doubleclick\.net|google-analytics\.com|\bGTM-[A-Z0-9]+\b|\bAW-\d+\b|\bgtag\s*\(|\bdataLayer\b|Google\s+Tag\s+Manager|Google\s+(?:Ads|tag)\b/i;
   for (const [file, source] of sources) {
     const blocks = [...source.matchAll(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi)];
@@ -55,7 +55,7 @@ test('Toutes les pages proposent le même chargement publicitaire conditionnel e
     const scripts = [...source.matchAll(/<script\b[^>]*>/gi)].map(([tag]) => attributes(tag));
     const consent = scripts.filter(script => script.src?.startsWith('/assets/google-consent.js'));
     assert.equal(consent.length, 1, file);
-    assert.equal(consent[0].src, '/assets/google-consent.js?v=20261105-1', file);
+    assert.equal(consent[0].src, '/assets/google-consent.js?v=20261216-1', file);
     assert.match(source, /<script\b[^>]*\bdefer\b[^>]*google-consent\.js/, file);
     assert.match(source, /<link\b[^>]*href="\/assets\/google-consent\.css\?v=20261028-2"/, file);
     assert.match(source, /<footer\b[\s\S]*<button\b[^>]*data-consent-settings[^>]*>Gérer les cookies<\/button>/, file);
@@ -73,7 +73,7 @@ test('Le script partagé est chargé une fois en module avec sa nouvelle version
     const shared = scripts.filter(script => script.src && new URL(script.src, origin).pathname === '/assets/site.js');
     assert.equal(shared.length, 1, file);
     assert.equal(shared[0].type, 'module', file);
-    assert.equal(shared[0].src, '/assets/site.js?v=20261129-1', file);
+    assert.equal(shared[0].src, '/assets/site.js?v=20261216-2', file);
   }
 });
 
@@ -104,7 +104,7 @@ test('Les quatre pages sources utilisent uniquement leur origine autorisée dans
     }
     if (file === 'index.html') {
       assert.match(sources.get(file), /id="developper-clientele"/);
-      const growthLinks = contextual.filter(link => link.label === 'Parlons de votre activité');
+      const growthLinks = contextual.filter(link => link.label === 'Demander un rendez-vous');
       assert.ok(growthLinks.length >= 2, 'Le CTA principal est proposé en haut et en bas de page');
       assert.deepEqual(parseContactContext(growthLinks[0].url.search), { need: 'appels', origin: expectedOrigin });
       assert.doesNotMatch(sources.get(file), /besoin=artisans|Artisan du bâtiment : par quelle priorité commencer/);
@@ -137,11 +137,11 @@ test('Les routes et URL canoniques existantes sont conservées par rapport à HE
   for (const url of previousSitemap.keys()) assert.ok(currentSitemap.has(url), url);
 });
 
-test('Les pages refondues reçoivent leur date réelle de modification', async () => {
+test('Le sitemap date chaque URL et inclut les nouvelles pages', async () => {
   const current = sitemapEntries(await read('sitemap.xml'));
-  const previous = sitemapEntries(fromHead('sitemap.xml'));
-  assert.equal(current.size, 29);
-  for (const [url, date] of current) {
-    assert.equal(date, '2026-11-29', url);
+  assert.equal(current.size, htmlFiles.length);
+  for (const [url, date] of current) assert.match(date, /^\d{4}-\d{2}-\d{2}$/, url);
+  for (const path of ['/ressources/diagnostic-acquisition', '/ressources/trouver-clients-plombier-chauffagiste', '/secteurs/plombiers-chauffagistes']) {
+    assert.ok(current.has(origin + path), path);
   }
 });

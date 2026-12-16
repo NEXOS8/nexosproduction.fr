@@ -32,6 +32,21 @@ const origins = Object.freeze({
   'offre-artisans': 'Offre artisans NexosLocal',
   'guide-devis': 'Guide demandes de devis NexosLocal',
   'referencement-local': 'Page référencement local NexosLocal',
+  'referencement-naturel': 'Page référencement naturel NexosLocal',
+  'audit-acquisition': 'Diagnostic d’acquisition',
+  'autodiagnostic': 'Auto-diagnostic acquisition',
+  'guide-plombiers': 'Guide plomberie-chauffage',
+  'plombiers-chauffagistes': 'Secteur plomberie-chauffage',
+});
+
+const discoverySources = Object.freeze({
+  'google-resultats': 'Résultats Google (hors annonces)',
+  'google-maps': 'Google Maps',
+  'annonce': 'Annonce en ligne',
+  'recommandation': 'Recommandation ou partenaire',
+  'prise-contact': 'NexosLocal m’a contacté',
+  'autre': 'Autre',
+  'inconnue': 'Je ne sais pas',
 });
 
 export function resolveContactNeed(value) {
@@ -89,21 +104,21 @@ export function contactCopy(value) {
   }
   return {
     artisan: false,
-    breadcrumb: 'Parlons de vos besoins en clients',
+    breadcrumb: 'Rendez-vous',
     eyebrow: 'Premier échange · Sans engagement',
-    headingStart: 'Parlons de vos',
-    headingEnd: 'besoins en clients.',
-    lead: 'Vous développez une activité de services ? Parlons de votre situation, de vos objectifs et des pistes d’accompagnement adaptées. Le premier échange est sans engagement.',
-    response: 'Une réponse directe, généralement sous deux jours ouvrés.',
-    formHeading: 'Commençons par votre activité.',
-    formIntro: 'Indiquez votre activité et votre e-mail pour recevoir notre réponse. Votre demande nous sera transmise directement.',
+    headingStart: 'Demandez',
+    headingEnd: 'un rendez-vous.',
+    lead: 'Décrivez votre activité. Nous vous répondons par e-mail pour convenir d’un premier échange, sans engagement.',
+    response: 'Une réponse par e-mail, généralement sous deux jours ouvrés.',
+    formHeading: 'Votre demande de rendez-vous',
+    formIntro: 'Votre activité et votre e-mail suffisent pour commencer.',
     activityLabel: 'Votre entreprise et votre activité',
     activityPlaceholder: 'Ex. entreprise de nettoyage de bureaux',
     websiteLabel: 'Votre site web',
     websitePlaceholder: 'votre-entreprise.fr',
     detailsLabel: 'Quelques précisions',
     detailsPlaceholder: 'Le besoin principal de votre entreprise et les actions déjà essayées…',
-    submitLabel: 'Envoyer ma demande',
+    submitLabel: 'Demander un rendez-vous',
   };
 }
 
@@ -124,7 +139,12 @@ export function buildContactDraft(values = {}) {
   if (website) lines.push(`${artisan ? 'Mon site ou ma fiche Google' : 'Mon site'} : ${website}`);
   if (!artisan) lines.push(`Ma priorité : ${needs[need]}`);
   if (details) lines.push('', artisan ? `Mon objectif : ${details}` : details);
-  lines.push('', `Origine du parcours : ${originLabel}`, '', artisan ? 'Merci pour votre retour !' : 'Pouvons-nous en discuter ?\n\nMerci !');
+  lines.push('', `Origine du parcours : ${originLabel}`);
+  const source = values.discoverySource;
+  if (typeof source === 'string' && Object.hasOwn(discoverySources, source)) {
+    lines.push(`Source déclarée : ${discoverySources[source]}`);
+  }
+  lines.push('', artisan ? 'Merci pour votre retour !' : 'Pouvons-nous en discuter ?\n\nMerci !');
   const body = lines.join('\n');
   const subject = `${artisan ? 'Mini-diagnostic artisan' : 'Parlons de mon projet'} — ${activity} [Origine : ${originLabel}]`;
   return {

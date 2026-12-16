@@ -109,16 +109,14 @@
   panel.hidden = true;
   panel.setAttribute('aria-labelledby', 'google-consent-heading');
   panel.innerHTML = `
-    <h2 id="google-consent-heading">Nous aider à mesurer nos annonces ?</h2>
-    <p>Avec votre accord, Google Ads utilise des cookies publicitaires et des données de navigation
-    pour mesurer les résultats des annonces NexosLocal, sans publicité personnalisée.</p>
-    <a class="google-consent-details" href="/confidentialite#publicite">Comment fonctionne cette mesure ?</a>
+    <h2 id="google-consent-heading">Mesure des annonces</h2>
+    <p>Avec votre accord, Google Ads utilise des cookies et des données de navigation pour mesurer nos annonces, sans publicité personnalisée.</p>
+    <a class="google-consent-details" href="/confidentialite#publicite">Détails sur la mesure</a>
     <div class="google-consent-actions">
       <button type="button" data-ad-consent="granted">Accepter</button>
       <button type="button" data-ad-consent="denied">Refuser</button>
     </div>
-    <p class="google-consent-note">Le site reste accessible dans les deux cas.
-    Choix modifiable à tout moment via « Gérer les cookies ».</p>`;
+    <p class="google-consent-note">Le site reste accessible. Modifiez votre choix via « Gérer les cookies ».</p>`;
   document.body.appendChild(panel);
 
   const settings = [...document.querySelectorAll('[data-consent-settings]')];

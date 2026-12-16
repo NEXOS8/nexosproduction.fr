@@ -1,0 +1,18 @@
+{
+  "diagnostic-acquisition-prestation": "/audit-acquisition",
+  "strategie-acquisition-prestation": "/strategie-acquisition-client-b2c",
+  "prospects-particuliers-calculateur": "/generer-plus-de-prospects-b2c",
+  "accompagnement-referencement-naturel": "/referencement-naturel",
+  "accompagnement-visibilite-maps": "/referencement-local",
+  "accompagnement-plombier-chauffagiste": "/secteurs/plombiers-chauffagistes",
+  "clients-plombier-chauffagiste-methode": "/ressources/trouver-clients-plombier-chauffagiste",
+  "demandes-devis-artisan": "/obtenir-plus-demandes-devis-artisan",
+  "accompagnement-nettoyage": "/secteurs/nettoyage",
+  "trouver-clients-nettoyage": "/ressources/trouver-clients-nettoyage",
+  "contrats-entretien-bureaux": "/ressources/contrats-nettoyage-bureaux",
+  "se-faire-connaitre-sans-local": "/ressources/se-faire-connaitre-sans-local",
+  "trouver-premiers-clients": "/ressources/premiers-clients",
+  "developper-conciergerie": "/ressources/developper-conciergerie",
+  "autodiagnostic-gratuit": "/ressources/diagnostic-acquisition",
+  "relancer-un-devis-sans-reponse": "/ressources/relancer-un-devis"
+}

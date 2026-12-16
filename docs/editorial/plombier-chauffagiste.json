@@ -1,0 +1,59 @@
+{
+  "path": "/ressources/trouver-clients-plombier-chauffagiste",
+  "mode": "mise-a-jour",
+  "intent": "clients-plombier-chauffagiste-methode",
+  "theme": "Acquisition client",
+  "audience": "Plombiers et chauffagistes indépendants ayant des disponibilités",
+  "title": "Trouver des clients en plomberie et chauffage | NexosLocal",
+  "description": "Choisissez les demandes que vous voulez recevoir, rendez vos prestations visibles et suivez vos devis avec un plan d’action sur deux semaines.",
+  "heading": "Comment trouver des clients quand on est plombier-chauffagiste ?",
+  "intro": "Commencez par les interventions que vous pouvez réellement absorber. Un dépannage à prendre dans la journée, un remplacement de chauffe-eau et un entretien planifié exigent des réponses différentes. Ce plan vous aide à attirer les demandes compatibles avec votre zone et votre planning.",
+  "sections": [
+    {
+      "heading": "Choisissez une prestation et une zone pour commencer",
+      "paragraphs": [
+        "Reprenez vos dix dernières demandes si vous les avez. Notez le motif de l’appel, la commune, le délai demandé et la suite donnée. Cherchez une prestation pour laquelle vous avez à la fois de la disponibilité et une zone d’intervention claire.",
+        "Si vous privilégiez les interventions planifiables, indiquez vos jours d’intervention et la façon de demander un devis. Si vous acceptez le dépannage, précisez les horaires auxquels vous pouvez répondre. Une demande en dehors de votre périmètre prend du temps même si elle ne se transforme pas en devis."
+      ]
+    },
+    {
+      "kind": "exemple",
+      "heading": "Exemple de parcours pour un remplacement de chauffe-eau",
+      "paragraphs": [
+        "Situation illustrative. Un plombier réserve quelques créneaux par semaine aux remplacements. Sa page indique les communes où il intervient et propose d’indiquer le type d’appareil, la commune et le délai souhaité. Une photo de l’installation peut être demandée après le premier contact si elle aide à préparer la visite.",
+        "Si le besoin s’y prête, confirmez ensuite les étapes avant devis. Donnez un délai de réponse que vous pouvez tenir. Un appel manqué peut être rappelé pendant un créneau prévu à cet effet, avec la commune et le type d’intervention comme premières questions."
+      ]
+    },
+    {
+      "kind": "actions",
+      "heading": "Que faire dans les quatorze prochains jours ?",
+      "paragraphs": [
+        "Jours 1 à 3. Choisissez une prestation, vérifiez votre zone et testez votre bouton de contact sur un téléphone. Si vous utilisez une fiche Google et ne recevez pas de clients à votre adresse, vérifiez les règles applicables aux entreprises de zone desservie.",
+        "Jours 4 à 7. Complétez la page de la prestation et parlez-en à deux partenaires qui rencontrent le même type de clients, par exemple un autre artisan aux prestations complémentaires ou un gestionnaire avec lequel vous travaillez déjà.",
+        "Jours 8 à 14. Tenez un tableau avec la date, la source déclarée, la commune, l’intervention, le devis et sa suite. Si les appels sont nombreux mais hors zone, clarifiez d’abord le périmètre. Si les appels sont pertinents et les devis restent sans réponse, revoyez le suivi avant d’investir dans un nouveau canal."
+      ]
+    }
+  ],
+  "internal_links": [
+    {
+      "url": "/obtenir-plus-demandes-devis-artisan",
+      "label": "Obtenir des demandes de devis plus pertinentes"
+    },
+    {
+      "url": "/site-internet-ou-google-maps-artisan",
+      "label": "Choisir entre site internet et Google Maps"
+    },
+    {
+      "url": "/secteurs/plombiers-chauffagistes",
+      "label": "Découvrir l’accompagnement des plombiers-chauffagistes"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://support.google.com/business/answer/9157481?hl=fr",
+      "label": "Google Business Profile — gérer les zones desservies"
+    }
+  ],
+  "cta_url": "/contact?besoin=artisans&origine=guide-plombiers",
+  "cta_label": "Demander mon mini-diagnostic artisan offert"
+}
