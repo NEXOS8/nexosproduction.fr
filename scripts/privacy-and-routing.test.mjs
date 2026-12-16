@@ -39,7 +39,7 @@ function sitemapEntries(source) {
 }
 
 test('Toutes les pages ne chargent aucune balise Google directement, avant le consentement', () => {
-  assert.equal(htmlFiles.length, 32);
+  assert.equal(htmlFiles.length, 33);
   const advertising = /googletagmanager\.com|googleadservices\.com|doubleclick\.net|google-analytics\.com|\bGTM-[A-Z0-9]+\b|\bAW-\d+\b|\bgtag\s*\(|\bdataLayer\b|Google\s+Tag\s+Manager|Google\s+(?:Ads|tag)\b/i;
   for (const [file, source] of sources) {
     const blocks = [...source.matchAll(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi)];
