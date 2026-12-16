@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261216-2';
+import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261216-3';
 
 (() => {
   const menus = [...document.querySelectorAll('.mobile-menu')];
