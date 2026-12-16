@@ -1,0 +1,53 @@
+{
+  "path": "/ressources/relancer-un-devis",
+  "mode": "creation",
+  "intent": "relancer-un-devis-sans-reponse",
+  "theme": "Conversion des prospects",
+  "audience": "Indépendants et petites entreprises de services qui envoient des devis",
+  "title": "Comment relancer un devis sans réponse ? | NexosLocal",
+  "description": "Trois messages de relance à adapter à votre devis, du premier rappel à la clôture, avec une méthode simple pour suivre les réponses.",
+  "heading": "Comment relancer un devis sans perdre le contact ?",
+  "intro": "Reprenez la date convenue avec votre prospect, rappelez en une phrase le projet et proposez une prochaine étape. Une bonne relance aide le client à vous dire où il en est, même si sa réponse est « plus tard ».",
+  "sections": [
+    {
+      "heading": "À quel moment relancer ?",
+      "kind": "actions",
+      "paragraphs": [
+        "Au moment d’envoyer le devis, demandez quand le client pense décider. Notez cette date et le canal qu’il utilise avec vous. S’il vous a parlé d’une réunion, d’une visite ou d’un autre devis attendu, prenez ce repère pour choisir le bon moment.",
+        "Si aucune date n’a été convenue, un premier rappel après quelques jours ouvrés peut suffire pour vérifier la réception. Comptez plus large si plusieurs personnes décident. Après un premier rappel sans réponse, espacez les messages et fixez une date pour clôturer le suivi. Utilisez les délais réels de votre offre plutôt qu’une urgence artificielle."
+      ]
+    },
+    {
+      "heading": "Trois messages à adapter",
+      "kind": "exemple",
+      "paragraphs": [
+        "Exemples pour un devis d’entretien de bureaux. Adaptez-les à la prestation, au décideur et à ce que vous avez déjà convenu.",
+        "Vérifier la réception. « Bonjour, avez-vous bien reçu mon devis pour l’entretien de vos bureaux ? Je peux préciser les créneaux proposés si c’est utile. »",
+        "Revenir à la date convenue. « Bonjour, vous deviez revoir les propositions cette semaine. Avez-vous pu en discuter ? Si un point bloque, je suis disponible demain pour en parler. »",
+        "Clore le suivi. « Bonjour, je clôture mon suivi pour le moment. Si le projet reprend, écrivez-moi : je pourrai vous confirmer nos disponibilités et actualiser la proposition si nécessaire. »"
+      ]
+    },
+    {
+      "heading": "Que faire selon la réponse ?",
+      "paragraphs": [
+        "Le projet est reporté. Demandez à quel moment le client souhaite reprendre l’échange et notez la date. Le prix pose question. Vérifiez ce que le client compare avant de proposer une modification : le périmètre, la fréquence et les conditions peuvent expliquer l’écart.",
+        "Le client hésite. Demandez quelle information manque pour décider. Proposez un appel court ou une visite si cela permet de résoudre le point. Si le client décline ou demande de ne plus être relancé, clôturez le devis."
+      ]
+    },
+    {
+      "heading": "Tenez un suivi assez simple pour l’utiliser",
+      "paragraphs": [
+        "Pour chaque devis, notez le client, la prestation, la date d’envoi, la prochaine action et le statut. Réservez un créneau régulier pour vérifier ce qui doit être relancé. Quand un devis est refusé, notez le motif s’il a été donné.",
+        "Si beaucoup de demandes sortent de votre zone ou de vos créneaux, travaillez d’abord la qualification. Si les devis restent régulièrement sans réponse après des échanges pertinents, vérifiez si vos propositions décrivent clairement ce qui est inclus, le délai et la prochaine étape."
+      ]
+    }
+  ],
+  "internal_links": [
+    {"url": "/crm-automatisation", "label": "Organiser le suivi de vos demandes et de vos devis"},
+    {"url": "/optimisation-conversion", "label": "Repérer où se perdent vos demandes"},
+    {"url": "/obtenir-plus-demandes-devis-artisan", "label": "Recevoir des demandes de devis plus pertinentes"}
+  ],
+  "source_note": "Méthode pratique et exemples rédigés pour l’article. Les délais proposés sont des repères éditoriaux à adapter au projet.",
+  "cta_url": "/contact?besoin=automatisation",
+  "cta_label": "Parler du suivi de mes devis"
+}
