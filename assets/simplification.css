@@ -94,7 +94,7 @@
 .home-hero .lead { max-width: 510px; font-size: clamp(1.05rem, 1.7vw, 1.3rem); color: var(--muted); line-height: 1.6; }
 .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
 .home-hero figure { margin: 0; }
-.home-hero figure img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; filter: grayscale(1); }
+.home-hero figure img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
 .home-hero figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; padding-top: 11px; font-size: .9rem; color: var(--muted); }
 .home-hero figcaption strong { color: var(--ink); }
 .home-note { color: var(--muted); font-size: .9rem; margin-top: 12px; }
