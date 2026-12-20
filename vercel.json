@@ -35,6 +35,11 @@
       ],
       "destination": "https://www.nexoslocal.fr/:path*",
       "permanent": true
+    },
+    {
+      "source": "/accompagnement",
+      "destination": "/la-methode",
+      "permanent": true
     }
   ],
   "headers": [

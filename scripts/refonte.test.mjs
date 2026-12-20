@@ -31,7 +31,9 @@ test('Les origines sectorielles passent de la page au message serveur sans URL l
 
 test('Les redirections de domaine conservent le chemin et ne visent jamais un autre alias', async () => {
  const config=JSON.parse(await read('vercel.json'));
+ assert.deepEqual(config.redirects.find(rule => rule.source === '/accompagnement'), {source:'/accompagnement', destination:'/la-methode', permanent:true});
  assert.equal(config.cleanUrls,true); assert.equal(config.trailingSlash,false);
- assert.deepEqual(config.redirects.map(r=>r.has[0].value).sort(),['nexoslocal.fr','nexosproduction.fr','www.nexosproduction.fr']);
- for(const rule of config.redirects){assert.equal(rule.destination,'https://www.nexoslocal.fr/:path*');assert.equal(rule.permanent,true);}
+ const hostRedirects = config.redirects.filter(rule => rule.has);
+ assert.deepEqual(hostRedirects.map(r=>r.has[0].value).sort(),['nexoslocal.fr','nexosproduction.fr','www.nexosproduction.fr']);
+ for(const rule of hostRedirects){assert.equal(rule.destination,'https://www.nexoslocal.fr/:path*');assert.equal(rule.permanent,true);}
 });
