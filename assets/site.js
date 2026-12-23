@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261219-1';
+import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=contact-copy-1';
 
 (() => {
   const menus = [...document.querySelectorAll('.mobile-menu')];
@@ -58,10 +58,8 @@ import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, dir
       const labels = {
         'contact-breadcrumb': copy.breadcrumb,
         'contact-eyebrow': copy.eyebrow,
-        'contact-heading-start': copy.headingStart,
-        'contact-heading-end': copy.headingEnd,
+        'contact-heading': copy.heading,
         'contact-lead': copy.lead,
-        'contact-response': copy.response,
         'contact-form-heading': copy.formHeading,
         'contact-form-intro': copy.formIntro,
         'activity-label-text': copy.activityLabel,

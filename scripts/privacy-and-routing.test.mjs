@@ -73,7 +73,7 @@ test('Le script partagé est chargé une fois en module avec sa nouvelle version
     const shared = scripts.filter(script => script.src && new URL(script.src, origin).pathname === '/assets/site.js');
     assert.equal(shared.length, 1, file);
     assert.equal(shared[0].type, 'module', file);
-    assert.equal(shared[0].src, file === 'contact.html' ? '/assets/site.js?v=20261219-1' : '/assets/site.js?v=20261216-2', file);
+    assert.equal(shared[0].src, file === 'contact.html' ? '/assets/site.js?v=contact-copy-1' : '/assets/site.js?v=20261216-2', file);
   }
 });
 
