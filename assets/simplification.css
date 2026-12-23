@@ -215,7 +215,7 @@
 .contact-page .breadcrumb { margin-bottom: clamp(20px, 4vw, 42px); }
 .contact-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); }
 .contact-form-wrap { padding: clamp(16px, 3vw, 34px); }
-.contact-form-wrap h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.contact-form-wrap #contact-form-heading { font-size: clamp(1.35rem, 3vw, 1.9rem); }
 .contact-form-wrap .form-intro { margin-bottom: 18px; }
 .project-form input, .project-form select, .project-form textarea { margin-bottom: 14px; }
 .project-form .btn { justify-content: center; }
