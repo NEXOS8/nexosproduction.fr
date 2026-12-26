@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/assets/redesign.css?v=20261029-photo-2">
   <script type="module" src="/assets/site.js?v=20261216-2"></script>
   <script type="module" src="/assets/home-location.js?v=1"></script>
+  <script type="module" src="/assets/home-situations.js?v=3"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.nexoslocal.fr/#business","name":"NexosLocal","url":"https://www.nexoslocal.fr/","logo":{"@type":"ImageObject","url":"https://www.nexoslocal.fr/assets/icon-512-v2.png","width":512,"height":512},"description":"Conseil et accompagnement en acquisition client pour les indépendants et les petites entreprises de services : diagnostic, mise en place et suivi.","telephone":"+33631686832","email":"contact@nexoslocal.fr","founder":{"@type":"Person","name":"Théo Vignal"},"areaServed":{"@type":"Country","name":"France"}},{"@type":"WebPage","@id":"https://www.nexoslocal.fr/#page","url":"https://www.nexoslocal.fr/","name":"Trouver de nouveaux clients pour votre entreprise | NexosLocal","description":"NexosLocal accompagne les indépendants et petites entreprises de services : visibilité sur Google, acquisition client et suivi commercial. Sur devis.","inLanguage":"fr-FR","about":{"@id":"https://www.nexoslocal.fr/#business"}}]}</script>
 
@@ -42,16 +43,16 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48-v1.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/assets/refonte-202611.css?v=20261216-1">
-<link rel="stylesheet" href="/assets/simplification.css?v=20261216-5">
+<link rel="stylesheet" href="/assets/simplification.css?v=20261219-cartes-titre">
 </head><body><a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header">
   <div class="nav-inner">
     <a href="/" class="brand-lockup" aria-label="NexosLocal, accueil"><span class="brand-symbol" aria-hidden="true">n.</span><span class="brand">nexos<span>local</span></span></a>
-    <nav aria-label="Navigation principale"><ul class="nav-links"><li><a href="/accompagnement">Accompagnement</a></li><li><a href="/secteurs">Métiers</a></li><li><a href="/ressources">Guides</a></li></ul></nav>
+    <nav aria-label="Navigation principale"><ul class="nav-links"><li><a href="/la-methode">La méthode</a></li><li><a href="/secteurs">Métiers</a></li><li><a href="/ressources">Guides</a></li></ul></nav>
     <a href="/contact?besoin=appels&amp;origine=accueil" class="nav-cta">Demander un rendez-vous</a>
     <a class="menu-contact" href="/contact?besoin=appels&amp;origine=accueil" aria-label="Demander un rendez-vous">Rendez-vous</a>
     <details class="mobile-menu">
       <summary>Menu</summary>
-      <nav class="mobile-links" aria-label="Navigation mobile"><a href="/accompagnement">Accompagnement</a><a href="/secteurs">Métiers</a><a href="/ressources">Guides</a></nav>
+      <nav class="mobile-links" aria-label="Navigation mobile"><a href="/la-methode">La méthode</a><a href="/secteurs">Métiers</a><a href="/ressources">Guides</a></nav>
     </details>
   </div>
 </header>
@@ -66,52 +67,54 @@
         <span class="home-location-animation" aria-hidden="true"></span>
       </p>
       <p class="lead">NexosLocal vous aide à vous faire connaître, à recevoir des demandes dans votre zone et à transformer plus de devis en clients.</p>
-      <div class="home-actions"><a href="/contact?besoin=appels&amp;origine=accueil" class="btn btn-primary">Demander un rendez-vous</a><a href="/accompagnement" class="text-link">Voir comment on vous aide</a></div>
+      <div class="home-actions"><a href="/contact?besoin=appels&amp;origine=accueil" class="btn btn-primary">Demander un rendez-vous</a><a href="/la-methode" class="text-link">Voir comment on vous aide</a></div>
     </div>
-    <figure>
-      <img src="/assets/portrait-nexoslocal-820-v2.webp" srcset="/assets/portrait-nexoslocal-320-v2.webp 320w, /assets/portrait-nexoslocal-820-v2.webp 820w" sizes="(max-width: 680px) 90vw, 410px" width="820" height="820" fetchpriority="high" alt="Portrait de Théo Vignal">
-      <figcaption><strong>Théo Vignal</strong><span>Fondateur de NexosLocal, votre interlocuteur</span></figcaption>
+    <figure id="apropos">
+      <img src="/assets/portrait-accueil-820-v3.webp" srcset="/assets/portrait-accueil-320-v3.webp 320w, /assets/portrait-accueil-820-v3.webp 820w" sizes="(max-width: 680px) 90vw, 410px" width="820" height="820" fetchpriority="high" alt="Portrait de Théo Vignal">
+      <figcaption><strong>Théo Vignal</strong><span>Créateur de NexosLocal, votre interlocuteur</span></figcaption>
     </figure>
   </div>
 </section>
-<section class="home-block" id="diagnostic">
-  <div class="container home-split">
-    <h2>Vous avez de la place pour de nouveaux clients&nbsp;?</h2>
-    <ul class="flat-list">
-      <li>Le bouche-à-oreille vous apporte des clients, mais de façon irrégulière.</li>
-      <li>On trouve vos concurrents plus facilement que vous sur Google.</li>
-      <li>Vous recevez des demandes trop éloignées, ou vos devis restent sans réponse.</li>
+<section class="home-block home-situations" id="diagnostic">
+  <div class="container">
+    <div class="situation-title">
+      <h2 class="situation-heading">Vous reconnaissez&#8209;vous&nbsp;?</h2>
+    </div>
+    <ul class="situation-cards" role="list">
+      <li><div class="situation-card">
+        <h3>Des semaines sans nouvelles demandes</h3>
+        <p>Le téléphone sonne à peine et des créneaux restent vides.</p>
+      </div></li>
+      <li><div class="situation-card">
+        <h3>Des concurrents plus visibles</h3>
+        <p>On trouve vos concurrents plus facilement que vous sur Google.</p>
+      </div></li>
+      <li><div class="situation-card">
+        <h3>Des demandes difficiles à convertir</h3>
+        <p>Vous recevez des demandes trop éloignées, ou vos devis restent sans réponse.</p>
+      </div></li>
     </ul>
   </div>
 </section>
 <section class="home-block home-solutions" id="developper-clientele">
   <div class="container" id="expertises">
-    <h2 id="approche">Comment nous vous aidons</h2>
+    <h2 id="approche">Comment NexosLocal vous aide</h2>
     <div class="solution-lines" id="leviers">
-      <div><h3>Un audit gratuit</h3><p>Je fais le point avec vous sur les clients que vous cherchez, votre zone et la façon dont les gens vous trouvent <span class="audit-underline">aujourd’hui<svg viewBox="0 0 120 17" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 13 C29 2 76 1 118 4" stroke-width="2.9"/><path d="M13 16 C39 8 72 5 102 7" stroke-width="1.7"/></svg></span>.</p></div>
+      <div><h3>Un audit gratuit</h3><p>Je fais le point avec vous sur les clients que vous ciblez, votre zone de recherche et la façon dont les gens vous trouvent <span class="audit-underline">aujourd’hui<svg viewBox="0 0 120 17" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 13 C29 2 76 1 118 4" stroke-width="2.9"/><path d="M13 16 C39 8 72 5 102 7" stroke-width="1.7"/></svg></span>.</p></div>
       <span class="solution-arrow" aria-hidden="true"></span>
-      <div><h3>Les bons leviers pour votre métier</h3><p>Après l’audit, je sélectionne les pistes qui ont le plus de sens pour vous. Ça peut être Google Maps, PagesJaunes, Mappy, SeLoger ou un réseau d’entrepreneurs.</p></div>
+      <div><h3>Les bons leviers pour votre activité</h3><p>Après l’audit, je sélectionne les pistes qui ont le plus de sens pour votre activité. Ça peut être Google Maps, PagesJaunes, Mappy, SeLoger, ou n’importe quel autre canal d’acquisition.</p></div>
       <span class="solution-arrow" aria-hidden="true"></span>
-      <div><h3>Je m’occupe de la mise en place</h3><p>Une fois les actions validées ensemble, je les mets en place et j’en assure le suivi. Vous gagnez du temps et pouvez vous concentrer sur votre métier pendant que je travaille à vous apporter de nouvelles demandes.</p></div>
+      <div><h3>Du temps gagné sur la prospection</h3><p>Une fois les actions validées ensemble, je les mets en place et j’en assure le suivi. Vous gagnez du temps et pouvez vous concentrer sur votre métier pendant que je travaille à vous apporter de nouvelles demandes.</p></div>
     </div>
-    <p id="pour-qui"><a href="/secteurs" class="text-link">Voir les métiers accompagnés</a></p>
-  </div>
-</section>
-<section class="home-block home-proof" id="confiance">
-  <div class="container home-split" id="apropos">
-    <h2>Vous savez qui fait quoi</h2>
-    <div>
-      <p>Un interlocuteur direct et un devis qui précise les actions, le budget et les responsabilités avant de démarrer.</p>
-      <a href="/a-propos" class="text-link">À propos de NexosLocal</a>
-    </div>
+    <p id="pour-qui"><a href="/la-methode" class="text-link">Découvrir la méthode</a></p>
   </div>
 </section>
 <section class="simple-cta" id="contact">
   <div class="container" id="premier-echange">
-    <h2>Parlons de vos prochains clients</h2>
+    <h2>Parlons de vos objectifs</h2>
     <div id="faq">
       <p>Décrivez votre activité et découvrez ce qui vous freine.</p>
-      <a href="/contact?besoin=appels&amp;origine=accueil" class="btn btn-primary">Demander un rendez-vous</a>
+      <a href="/contact?besoin=appels&amp;origine=accueil" class="btn btn-primary">Demander à être contacté</a>
     </div>
   </div>
 </section>
@@ -119,7 +122,7 @@
   <div class="container">
     <div class="footer-main">
       <div><a href="/" class="brand-lockup" aria-label="NexosLocal, accueil"><span class="brand-symbol" aria-hidden="true">n.</span><span class="brand">nexos<span>local</span></span></a><a class="contact-link" href="mailto:contact@nexoslocal.fr">contact@nexoslocal.fr</a><a class="contact-link" href="tel:+33631686832">06 31 68 68 32</a></div>
-      <nav class="footer-nav" aria-label="Pied de page"><a href="/accompagnement">Accompagnement</a><a href="/secteurs">Métiers</a><a href="/ressources">Guides</a><a href="/a-propos">À propos</a></nav>
+      <nav class="footer-nav" aria-label="Pied de page"><a href="/la-methode">La méthode</a><a href="/secteurs">Métiers</a><a href="/ressources">Guides</a><a href="/a-propos">À propos</a></nav>
     </div>
     <div class="footer-legal">
       <a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a><a href="/cgv">CGV</a><button type="button" class="cookie-settings" data-consent-settings hidden>Gérer les cookies</button>

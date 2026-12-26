@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=20261216-3';
+import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, directContactHref, copyContactText } from './contact-draft.mjs?v=contact-direct-1';
 
 (() => {
   const menus = [...document.querySelectorAll('.mobile-menu')];
@@ -58,10 +58,7 @@ import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, dir
       const labels = {
         'contact-breadcrumb': copy.breadcrumb,
         'contact-eyebrow': copy.eyebrow,
-        'contact-heading-start': copy.headingStart,
-        'contact-heading-end': copy.headingEnd,
         'contact-lead': copy.lead,
-        'contact-response': copy.response,
         'contact-form-heading': copy.formHeading,
         'contact-form-intro': copy.formIntro,
         'activity-label-text': copy.activityLabel,
@@ -111,12 +108,12 @@ import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, dir
           method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify(payload), signal: controller.signal,
         });
-        const result = await response.json().catch(() => { throw new Error('L’envoi n’a pas pu être confirmé. Réessayez ou contactez-nous directement.'); });
+        const result = await response.json().catch(() => { throw new Error('L’envoi n’a pas pu être confirmé. Réessayez ou contactez directement NexosLocal.'); });
         if (!response.ok || result.ok !== true || typeof result.receipt !== 'string') {
-          throw new Error(result.message || 'L’envoi n’a pas pu être confirmé. Réessayez ou contactez-nous directement.');
+          throw new Error(result.message || 'L’envoi n’a pas pu être confirmé. Réessayez ou contactez directement NexosLocal.');
         }
         completed = true;
-        status.textContent = 'Merci ! Votre demande a été transmise. Nous vous répondrons par e-mail, généralement sous deux jours ouvrés.';
+        status.textContent = 'Merci ! Votre demande a été transmise. NexosLocal vous répondra par e-mail, généralement sous deux jours ouvrés.';
         document.querySelector('#prepare-message-label').textContent = 'Demande transmise';
         // The server confirms SMTP acceptance, not inbox delivery or a signed customer.
         // Never send contact details or message contents to Google.
@@ -124,8 +121,8 @@ import { CONTACT_EMAIL, parseContactContext, contactCopy, buildContactDraft, dir
         form.querySelectorAll('input, select, textarea').forEach(field => { field.disabled = true; });
       } catch (error) {
         status.textContent = error.name === 'AbortError'
-          ? 'La confirmation tarde à arriver. Votre demande a peut-être été transmise. Vous pouvez nous joindre au 06 31 68 68 32.'
-          : error.message || 'Connexion interrompue. Réessayez ou contactez-nous directement.';
+          ? 'La confirmation tarde à arriver. Votre demande a peut-être été transmise. Vous pouvez joindre NexosLocal au 06 31 68 68 32.'
+          : error.message || 'Connexion interrompue. Réessayez ou contactez directement NexosLocal.';
       } finally {
         clearTimeout(timeout);
         sending = false;

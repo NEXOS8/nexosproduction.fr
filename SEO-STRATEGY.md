@@ -92,3 +92,27 @@ Après une publication autorisée :
 La position moyenne est un indicateur secondaire à lire par requête/page et à contexte comparable. Ne pas conclure sur quelques impressions. Pas de cible de conversion arbitraire ni de garantie de résultat dans les 90 jours.
 
 Le suivi Ads existant est conservé avec consentement et seulement après acceptation serveur. Il ne constitue pas une mesure exhaustive de l’organique. Les clics téléphone/e-mail/WhatsApp ne sont pas des conversions et ne sont actuellement pas instrumentés individuellement. Les liens de contact contextualisés conservent la page d’origine dans le message, sans collecte supplémentaire de données personnelles. Une attribution organique complète nécessiterait un dispositif de mesure et une information adaptée, à définir séparément sans modifier les services externes ici.
+
+## Audit du 20 décembre 2026
+
+Search Console, propriété sc-domain:nexoslocal.fr, du 21 novembre au 17 décembre inclus. Le connecteur limite la consultation aux 30 derniers jours. Les jours les plus récents ont été écartés. Le total de la propriété est de 202 impressions, 8 clics, 3,96 % de clics et 52,27 de position moyenne. Les clics vont aux deux variantes de l’accueil (5) et à la page À propos (3). Le nombre de contacts issus de ces visites reste inconnu.
+
+### Ce que Google connaît avant publication
+
+Les deux sitemaps déclarés (avec et sans www) ont été lus le 20 décembre sans avertissement ni erreur. Le domaine nu redirige vers www en 308. Les 33 adresses du sitemap www répondent en 200 avec un H1 en HTML, un titre distinct et une canonique vers elles-mêmes. L’inspection Search Console indique 29 URL indexées, y compris /accompagnement, et quatre inconnues. Aucun motif d’exclusion n’est établi pour celles-ci.
+
+| URL inconnue | Liens ajoutés depuis des pages indexées |
+| --- | --- |
+| /ressources/diagnostic-acquisition | /strategie-acquisition-client-b2c |
+| /ressources/relancer-un-devis | /obtenir-plus-demandes-devis-artisan et /ressources/contrats-nettoyage-bureaux |
+| /secteurs/plombiers-chauffagistes | /referencement-local |
+| /ressources/trouver-clients-plombier-chauffagiste | /artisans-batiment et /obtenir-plus-demandes-devis-artisan |
+
+### Hypothèses à vérifier après mise en ligne
+
+- « seo b2c » représente 52 impressions dont 24 sur /referencement-naturel en position moyenne 11. Conserver la définition et orienter les lecteurs professionnels vers un exemple métier.
+- « conseil acquisition client » apparaît 5 fois en position moyenne 20,6 sur /strategie-acquisition-client-b2c. Mesurer si le titre plus précis et l’exemple de décision conduisent au diagnostic.
+- « contrat de nettoyage de bureaux » apparaît 4 fois en position moyenne 84,25. Le guide bureaux traite du décideur, de l’appel et du devis. Le guide général traite des premières cibles. La page secteur présente le travail proposé. Mesurer les passages des guides vers la prestation et les contacts qualifiés.
+- La page de devis artisan cumule 24 impressions sans clic. Suivre séparément les recherches d’artisans et celles de particuliers qui veulent demander un devis.
+
+À la publication, contrôler le 308 de /accompagnement vers /la-methode, vérifier le sitemap www et inspecter la nouvelle destination ainsi que les quatre URL inconnues. Demander une indexation si le test en direct réussit. À J+30, J+60 et J+90, comparer des fenêtres de 28 jours par requête et par page, hors marque puis marque. Rapprocher clics, demandes qualifiées, devis et signatures si l’origine est connue. Ne pas attribuer une évolution à une seule modification sur ces petits échantillons.

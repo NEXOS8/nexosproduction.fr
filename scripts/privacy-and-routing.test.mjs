@@ -73,7 +73,7 @@ test('Le script partagé est chargé une fois en module avec sa nouvelle version
     const shared = scripts.filter(script => script.src && new URL(script.src, origin).pathname === '/assets/site.js');
     assert.equal(shared.length, 1, file);
     assert.equal(shared[0].type, 'module', file);
-    assert.equal(shared[0].src, file === 'contact.html' ? '/assets/site.js?v=20261216-3' : '/assets/site.js?v=20261216-2', file);
+    assert.equal(shared[0].src, file === 'contact.html' ? '/assets/site.js?v=contact-direct-1' : '/assets/site.js?v=20261216-2', file);
   }
 });
 
@@ -122,11 +122,11 @@ test('Les quatre pages sources utilisent uniquement leur origine autorisée dans
   }
 });
 
-test('Les routes et URL canoniques existantes sont conservées par rapport à HEAD', async () => {
+test('Les canoniques sont conservées, sauf l’ancienne adresse redirigée vers La méthode', async () => {
   const previousFiles = execFileSync('git', ['ls-tree', '--name-only', 'HEAD'], {
     cwd: fileURLToPath(root), encoding: 'utf8',
   }).trim().split('\n').filter(name => name.endsWith('.html')).sort();
-  for (const file of previousFiles) assert.ok(htmlFiles.includes(file), file);
+  for (const file of previousFiles) assert.ok(htmlFiles.includes(file === 'accompagnement.html' ? 'la-methode.html' : file), file);
   for (const [file, source] of sources) {
     const expected = origin + (file === 'index.html' ? '/' : '/' + file.slice(0, -5));
     if (previousFiles.includes(file)) assert.equal(canonical(source), canonical(fromHead(file)), file);
@@ -134,7 +134,7 @@ test('Les routes et URL canoniques existantes sont conservées par rapport à HE
   }
   const currentSitemap = sitemapEntries(await read('sitemap.xml'));
   const previousSitemap = sitemapEntries(fromHead('sitemap.xml'));
-  for (const url of previousSitemap.keys()) assert.ok(currentSitemap.has(url), url);
+  for (const url of previousSitemap.keys()) assert.ok(currentSitemap.has(url === origin + '/accompagnement' ? origin + '/la-methode' : url), url);
 });
 
 test('Le sitemap date chaque URL et inclut les nouvelles pages', async () => {

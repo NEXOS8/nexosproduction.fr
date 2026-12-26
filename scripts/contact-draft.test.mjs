@@ -41,9 +41,8 @@ test('Le métier est requis, les autres informations artisan restent facultative
   assert.match(prepared.body, /Mon métier : Électricité générale/);
   assert.match(prepared.body, /mini-diagnostic offert : trois priorités/);
   assert.doesNotMatch(prepared.body, /Ma zone|Mon site|Mon objectif/);
-  assert.match(contactCopy('artisans').response, /deux jours ouvrés/);
-  assert.match(contactCopy('artisans').headingEnd, /devis/);
-  assert.equal(contactCopy('appels').headingEnd, 'un rendez-vous.');
+  assert.match(contactCopy('artisans').formHeading, /artisanale/);
+  assert.equal(contactCopy('appels').formHeading, 'Votre demande de rendez-vous');
   assert.equal(contactCopy('inconnu').artisan, false);
 });
 
