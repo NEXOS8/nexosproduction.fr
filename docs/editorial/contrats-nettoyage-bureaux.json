@@ -1,0 +1,56 @@
+{
+  "path": "/ressources/contrats-nettoyage-bureaux",
+  "mode": "mise-a-jour",
+  "intent": "contrats-entretien-bureaux",
+  "theme": "Acquisition client",
+  "audience": "Dirigeants d’entreprises de nettoyage qui cherchent des contrats récurrents de bureaux",
+  "title": "Contrats de nettoyage de bureaux : fiche de visite et devis | NexosLocal",
+  "description": "Préparez la visite des bureaux avec une fiche à copier, relevez surfaces, fréquences et accès, puis présentez un devis de nettoyage facile à comparer.",
+  "heading": "Comment obtenir des contrats de nettoyage de bureaux ?",
+  "intro": "Le travail commence avant le devis : choisir les locaux que vous pouvez entretenir, comprendre qui décide, puis noter la visite avant de chiffrer. Une fiche simple évite d’oublier une zone, un créneau ou un accès.",
+  "sections": [
+    {
+      "heading": "Identifier les bons interlocuteurs",
+      "paragraphs": [
+        "Selon l’organisation, le nettoyage peut être suivi par le dirigeant, un responsable de site, les services généraux ou un gestionnaire immobilier. Cherchez qui décrit le besoin et qui valide le devis. Le locataire peut décider pour ses bureaux alors que le gestionnaire s’occupe du hall.",
+        "Visez des locaux compatibles avec votre zone, votre équipe et vos créneaux. Un contrat récurrent n’est intéressant que si vous pouvez tenir la prestation dans la durée."
+      ]
+    },
+    {
+      "kind": "actions",
+      "heading": "Fiche de visite à copier avant le devis",
+      "paragraphs": [
+        "Site et décideurs. Notez l’adresse, l’interlocuteur présent, la personne qui valide le devis, la date de décision et la date de démarrage souhaitée.",
+        "Surfaces et pièces. Relevez la surface à nettoyer par zone, le type de sol, les sanitaires, la cuisine, les bureaux et les espaces communs. Distinguez les pièces incluses de celles gérées par un autre prestataire. Marquez les surfaces encore à confirmer.",
+        "Tâches et fréquence. Pour chaque zone, notez ce qui est attendu à chaque passage et ce qui reste ponctuel. Précisez qui fournit le savon, le papier et les sacs.",
+        "Horaires et accès. Notez les créneaux autorisés, la procédure d’accès et de fermeture, le stationnement, le point d’eau, le rangement du matériel et la sortie des déchets. Relevez aussi les contraintes qui changent l’organisation du travail, par exemple un sol humide ou des produits déjà présents.",
+        "Avant de chiffrer. Faites confirmer les zones, les fréquences et le premier créneau. Désignez la personne qui répond aux points ouverts et convenez d’une date de réponse."
+      ]
+    },
+    {
+      "kind": "exemple",
+      "heading": "Exemple illustratif pour des bureaux de 180 m²",
+      "paragraphs": [
+        "Situation illustrative, pas un cas client. Lors de la visite, le responsable demande deux passages par semaine après 18 h 30. Les bureaux, la cuisine et les sanitaires sont inclus. Le hall de l’immeuble est géré par un autre prestataire. Le responsable du site confirme les zones et transmet la proposition au dirigeant.",
+        "Deux points restent ouverts : qui réapprovisionne les sanitaires, et comment entrer quand l’accueil est fermé. Avant d’envoyer le devis, confirmez ces deux points par écrit. Indiquez les deux passages, les tâches de chaque visite et les exclusions. Si le client souhaite aussi les vitrages, chiffrez cette option à part."
+      ]
+    },
+    {
+      "heading": "Présenter une proposition facile à comparer",
+      "paragraphs": [
+        "Reprenez le périmètre, la fréquence, les prestations incluses et exclues, l’organisation des accès et les modalités de suivi. Si le prospect compare seulement un total mensuel, il peut manquer des différences de périmètre.",
+        "Convenez d’une prochaine étape et notez la date. Une relance utile reprend le point à trancher. Un devis envoyé n’est pas un contrat."
+      ]
+    }
+  ],
+  "internal_links": [
+    {"url": "/secteurs/nettoyage", "label": "Accompagnement pour développer votre entreprise de nettoyage"},
+    {"url": "/ressources/trouver-clients-nettoyage", "label": "Trouver des clients pour votre entreprise de nettoyage"},
+    {"url": "/ressources/relancer-un-devis", "label": "Relancer un devis sans perdre le contact"}
+  ],
+  "sources": [
+    {"url": "https://www.inrs.fr/metiers/commerce-service/proprete/proprete-risques.html", "label": "INRS · Les risques du métier de la propreté"}
+  ],
+  "cta_url": "/contact?besoin=appels&origine=guide-contrats-nettoyage",
+  "cta_label": "Demander un rendez-vous"
+}
