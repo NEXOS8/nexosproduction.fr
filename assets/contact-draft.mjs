@@ -31,6 +31,7 @@ const origins = Object.freeze({
 
   'offre-artisans': 'Offre artisans NexosLocal',
   'guide-devis': 'Guide demandes de devis NexosLocal',
+  'guide-qualification-devis': 'ressources/qualifier-demande-devis-artisan',
   'referencement-local': 'Page référencement local NexosLocal',
   'referencement-naturel': 'Page référencement naturel NexosLocal',
   'audit-acquisition': 'Diagnostic d’acquisition',
