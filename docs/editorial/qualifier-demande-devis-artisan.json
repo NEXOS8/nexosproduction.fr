@@ -1,0 +1,58 @@
+{
+  "path": "/ressources/qualifier-demande-devis-artisan",
+  "mode": "creation",
+  "intent": "qualifier-demande-devis-artisan",
+  "theme": "Conversion des prospects",
+  "audience": "Artisans qui reçoivent des demandes de particuliers et veulent décider lesquelles chiffrer ou visiter",
+  "title": "Artisan : comment qualifier une demande de devis ? | NexosLocal",
+  "description": "Cinq questions et une fiche à copier pour savoir si une demande mérite un devis, une visite ou un complément d’information avant de vous déplacer.",
+  "heading": "Comment qualifier une demande de devis quand on est artisan ?",
+  "intro": "Avant de chiffrer ou de vous déplacer, vérifiez trois choses : les travaux entrent-ils dans vos prestations, pouvez-vous intervenir dans la zone et le délai, et vous manque-t-il une information qui changerait le prix ? Vous pourrez proposer la bonne suite sans faire remplir un long questionnaire au client.",
+  "sections": [
+    {
+      "kind": "actions",
+      "heading": "Cinq questions à poser au premier échange",
+      "paragraphs": [
+        "Quels travaux souhaitez-vous et pour quel résultat ? Demandez ce qui doit être réparé, remplacé ou installé. Pour un équipement à remplacer, sa référence peut suffire pour commencer.",
+        "Dans quelle commune se trouve le chantier ? Vérifiez votre zone avant de demander l’adresse exacte, utile ensuite pour une visite ou une intervention.",
+        "Pour quand en avez-vous besoin ? Distinguez une date souhaitée d’une contrainte ferme, et vérifiez si vous pouvez y répondre avant de promettre un créneau.",
+        "Que faut-il vérifier sur place ? Selon le métier, une dimension, une référence ou une photo ciblée peut éclaircir un point. Si l’accès ou l’état du support change le chiffrage et reste incertain, prévoyez une visite.",
+        "Le périmètre est-il décidé ? Demandez ce qui doit entrer dans le devis et qui peut le valider. Si deux options sont encore possibles, demandez ce qui doit guider le choix : le coût, le délai ou le résultat attendu."
+      ]
+    },
+    {
+      "heading": "Choisir la prochaine étape",
+      "paragraphs": [
+        "Préparer le devis si la prestation, le lieu et le calendrier sont compatibles et que vous avez les éléments nécessaires pour chiffrer. Reformulez ce qui est inclus et annoncez quand vous pourrez transmettre la proposition.",
+        "Demander un complément si un seul point vous bloque : « Pour savoir s’il faut prévoir une visite, pouvez-vous me lire la référence indiquée sur l’étiquette, si elle est accessible sans démontage ? » Convenez de la suite une fois l’information reçue.",
+        "Proposer une visite si les conditions réelles peuvent changer le prix ou la prestation. Expliquez le point à vérifier et précisez avant le rendez-vous si la visite est facturée et à quel prix.",
+        "Décliner clairement si la demande est hors zone, hors métier ou incompatible avec vos disponibilités : « Merci pour votre demande. Je n’interviens pas dans cette commune et je préfère vous le dire tout de suite pour que vous puissiez chercher un artisan plus proche. »"
+      ]
+    },
+    {
+      "kind": "exemple",
+      "heading": "Exemple illustratif : un remplacement de chauffe-eau",
+      "paragraphs": [
+        "Une cliente souhaite remplacer un chauffe-eau dans un placard avant de recevoir de la famille. La commune est dans votre zone. Elle peut lire la référence de l’appareil, mais elle ne sait pas si le nouveau modèle passera par l’ouverture du placard.",
+        "La référence ne règle pas la question de l’accès. Vous proposez une visite pour vérifier le passage et l’espace disponible. Vous confirmez le créneau de visite, pas la date de pose. Si les vérifications le permettent, vous préparez ensuite un devis qui reprend les travaux convenus."
+      ]
+    },
+    {
+      "heading": "Fiche à copier pour chaque demande",
+      "paragraphs": [
+        "Contact et moyen de rappel : … | Commune : … | Travaux et résultat attendu : … | Date souhaitée ou impérative : … | Point à confirmer : … | Suite choisie et date : …",
+        "Demandez seulement ce qui sert à traiter le projet à cette étape. Pour le premier échange, un moyen de rappel suffit ; inutile de demander une pièce d’identité ou des photos de pièces sans rapport avec les travaux. C’est l’application du principe de minimisation expliqué par la CNIL.",
+        "À la fin de la semaine, reprenez les demandes restées sans suite. Si la même information manque souvent, ajoutez une seule question à votre formulaire ou à votre trame d’appel. Si beaucoup de projets sont hors zone, vérifiez d’abord comment vous présentez votre zone d’intervention."
+      ]
+    }
+  ],
+  "internal_links": [
+    {"url": "/obtenir-plus-demandes-devis-artisan", "label": "Recevoir des demandes de devis plus pertinentes"},
+    {"url": "/ressources/relancer-un-devis", "label": "Relancer un devis déjà envoyé"}
+  ],
+  "sources": [
+    {"url": "https://www.cnil.fr/fr/definition/minimisation", "label": "CNIL · Le principe de minimisation des données"}
+  ],
+  "cta_url": "/contact?besoin=automatisation&origine=guide-qualification-devis",
+  "cta_label": "Parler du suivi de mes demandes"
+}

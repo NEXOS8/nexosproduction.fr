@@ -14,5 +14,6 @@
   "trouver-premiers-clients": "/ressources/premiers-clients",
   "developper-conciergerie": "/ressources/developper-conciergerie",
   "autodiagnostic-gratuit": "/ressources/diagnostic-acquisition",
-  "relancer-un-devis-sans-reponse": "/ressources/relancer-un-devis"
+  "relancer-un-devis-sans-reponse": "/ressources/relancer-un-devis",
+  "qualifier-demande-devis-artisan": "/ressources/qualifier-demande-devis-artisan"
 }
