@@ -1,0 +1,55 @@
+{
+  "path": "/ressources/clientele-services-reguliere",
+  "mode": "creation",
+  "intent": "clientele-services-reguliere",
+  "theme": "Développement commercial",
+  "audience": "Indépendants et petites entreprises de services qui veulent des clients qui reviennent, sans dépendre uniquement de nouvelles demandes",
+  "title": "Clientèle de services régulière : comment la développer | NexosLocal",
+  "description": "Choisir les prestations qui peuvent revenir, proposer la suite à la fin de l’intervention et suivre les clients à revoir, avec une fiche simple.",
+  "heading": "Comment développer une clientèle de services régulière ?",
+  "intro": "Une clientèle régulière se prépare à la fin de la première intervention. Choisissez les prestations qui peuvent revenir, dites ce qu’une visite suivante comprend, et notez qui a accepté d’être recontacté. Vous gardez ainsi une partie du planning sans recommencer chaque semaine la seule recherche de nouveaux clients.",
+  "sections": [
+    {
+      "kind": "actions",
+      "heading": "Quatre gestes après une première intervention",
+      "paragraphs": [
+        "Séparez les prestations ponctuelles de celles qui peuvent revenir. Un dépannage, une remise en état ou une première visite ne se planifient pas comme un entretien, un ménage périodique ou un suivi. Pour chaque prestation, notez si une suite a du sens et quel rythme vous pouvez réellement tenir.",
+        "Proposez la prochaine étape avant de partir. Reformulez ce qui a été fait, puis demandez si le client veut fixer une suite : « L’intervention est terminée. Si vous le souhaitez, on peut noter un prochain passage. Je vous confirme ensuite le créneau par écrit. » Présentez cette suite comme une possibilité, pas comme une obligation.",
+        "Écrivez ce qui est inclus. Une visite régulière doit indiquer ce qui sera fait, ce qui reste en plus, et comment déplacer le passage. Si le prix dépend d’un accès ou d’un équipement, gardez ce point à confirmer avant d’annoncer un tarif.",
+        "Tenez une liste courte des clients à revoir. Chaque semaine, reprenez les personnes dont la date approche et celles qui n’ont pas répondu. Relancez seulement si elles ont accepté d’être recontactées. Si la suite ne les intéresse pas, notez-le et arrêtez."
+      ]
+    },
+    {
+      "heading": "Distinguer un nouveau client d’un client qui revient",
+      "paragraphs": [
+        "Chercher de nouveaux clients et faire revenir ceux que vous avez déjà servis sont deux travaux différents. Le guide pour trouver vos premiers clients sert à rendre l’offre compréhensible et à provoquer les premiers échanges. Cette page commence après une intervention déjà réalisée.",
+        "Ne proposez pas de suite à tout le monde. Un client hors zone, une prestation que vous ne voulez plus assurer, ou un planning déjà plein ne doivent pas devenir un rendez-vous régulier. Mieux vaut un rythme tenu qu’une liste de promesses que vous ne pourrez pas honorer.",
+        "Si le client hésite, convenez d’une seule date de rappel. Une phrase suffit : « Je vous recontacte mardi pour savoir si le prochain passage vous convient. » Notez cette date à côté de la réponse, pour ne pas confondre l’échéance du client et la vôtre."
+      ]
+    },
+    {
+      "kind": "exemple",
+      "heading": "Exemple illustratif : un premier ménage à domicile",
+      "paragraphs": [
+        "Situation illustrative. Une entreprise de services à domicile termine un premier ménage chez une cliente. La prestation s’est déroulée comme prévu, mais aucun prochain passage n’est noté.",
+        "Avant de partir, la personne qui a réalisé le ménage demande si la cliente souhaite un passage toutes les deux semaines. Elle précise ce qui serait fait à chaque visite, et ce qui resterait une prestation à part. La cliente veut réfléchir. Elles conviennent d’un rappel la semaine suivante, et non d’un abonnement immédiat.",
+        "Si la cliente accepte, le prochain créneau est confirmé par écrit. Si elle refuse, la demande est close. Le même geste peut servir après un entretien de chaudière ou une première visite de bureaux, à condition d’adapter le rythme à ce que vous pouvez réellement assurer."
+      ]
+    },
+    {
+      "heading": "Fiche à copier pour chaque client à revoir",
+      "paragraphs": [
+        "Client : … | Prestation réalisée : … | Suite possible et rythme : … | Réponse : oui, à rappeler, ou non | Date de la prochaine action : … | Point à confirmer : …",
+        "Exemple rempli, toujours illustratif : Cliente du premier ménage | Ménage réalisé le 8 janvier | Passage toutes les deux semaines, hors repassage | À rappeler le 13 janvier | Confirmer le jour et l’accès au logement.",
+        "Gardez seulement ce qui sert à proposer la suite : un moyen de rappel, la prestation, la réponse et la date. Inutile de noter des informations sans rapport avec le prochain passage. En fin de semaine, comptez les suites acceptées, les rappels prévus et les refus. Si beaucoup de clients disent oui puis ne donnent plus de nouvelles, revoyez d’abord le message de confirmation."
+      ]
+    }
+  ],
+  "internal_links": [
+    {"url": "/ressources/premiers-clients", "label": "Trouver vos premiers clients"},
+    {"url": "/ressources/contrats-nettoyage-bureaux", "label": "Préparer un contrat de nettoyage de bureaux"}
+  ],
+  "source_note": "Ce guide décrit une méthode de suivi après une intervention. Il n’avance aucun volume de recherche, aucun taux de clients qui reviennent et aucun résultat client.",
+  "cta_url": "/contact?besoin=accompagnement&origine=guide-clientele-reguliere",
+  "cta_label": "Parler de ma clientèle régulière"
+}

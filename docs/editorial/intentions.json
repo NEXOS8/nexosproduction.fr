@@ -15,5 +15,6 @@
   "developper-conciergerie": "/ressources/developper-conciergerie",
   "autodiagnostic-gratuit": "/ressources/diagnostic-acquisition",
   "relancer-un-devis-sans-reponse": "/ressources/relancer-un-devis",
-  "qualifier-demande-devis-artisan": "/ressources/qualifier-demande-devis-artisan"
+  "qualifier-demande-devis-artisan": "/ressources/qualifier-demande-devis-artisan",
+  "clientele-services-reguliere": "/ressources/clientele-services-reguliere"
 }
